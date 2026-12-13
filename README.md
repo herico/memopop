@@ -1,9 +1,26 @@
 # Memopop
 
-Open `index.html` in a modern browser to play ten visual and listening memory games. The app runs offline without a build step or external dependencies.
+[Play Memopop](https://herico.github.io/memopop/) or download `index.html` and open it in a modern browser. All ten games run without a build step or external assets.
 
-Use **Switch game** to choose a challenge. Enable sound for Sound Echo, Tune Twins and Sound Pairs. Tap **?** for instructions.
+## Play
 
-Beginner allows self-paced study. Medium and Advanced automatically hide study boards after 10 and 5 seconds respectively. Changing difficulty restarts the game.
+- **Home** offers a daily workout of five games, including a listening game. Each finished game saves your place for the day.
+- **Games** lets you filter the library by visual, number and audio challenges.
+- **Stats** shows the last seven days, overall results and personal bests by difficulty.
+- **Awards** tracks nine milestones. Complete any game to count a day toward your streak.
+
+Use the moon or sun for theme settings, the speaker to toggle sound and the focus button during play to hide distractions. Tap **?** for the current game's instructions.
+
+Beginner allows self-paced study. Medium and Advanced hide study boards after 10 and 5 seconds respectively. Matching games time the second card selection. Sequence games use longer patterns and faster playback. Changing difficulty restarts the game.
+
+## Scoring and storage
+
+Each finished game has eight successful pairs or rounds. Accuracy is eight divided by the total number of attempts. The score combines up to 900 points for accuracy and up to 100 for speed, then applies a multiplier of 1, 1.25 or 1.5 for Beginner, Medium or Advanced.
+
+Results and preferences use local storage in the current browser. There is no account or cloud sync. Clearing site data removes the history. When storage is unavailable, progress lasts only until reload. Share buttons use the device share menu or offer a copyable score and game link.
+
+## Development
+
+Edit the inline CSS, SVG and JavaScript in `index.html`. For testing with persistent storage, serve the repository with `python3 -m http.server 4182` and open `http://localhost:4182/`. GitHub Pages serves the root of the `gh-pages` branch.
 
 The embedded Fredoka font is distributed under the SIL Open Font License in OFL.txt.

@@ -153,13 +153,200 @@ button:enabled:active{transform:translateY(2px)}
 #board .tile:not(.back):not(.open):not(.flash):not(.wrong){background:linear-gradient(145deg,#8571db,#7059c9);box-shadow:0 3px #604bb1}
 #board button:disabled{opacity:1}
 @media(min-width:761px) and (max-width:980px){h1{font-size:5.7vw}}
+/* Dashboard and game navigation */
+[hidden],body:not(.inGame) #help,body:not(.inGame) #focusMode{display:none!important}
+:root{--surface:white;--muted:#655f80;--soft:#f1edfc;--rule:#eee9f9;--purple:#6644c8;--shadow:0 6px 22px #55368c0d,0 1px 3px #4530900a}
+body{background:linear-gradient(130deg,#fffaf5 0,#f6f3ff 42%,#edf2ff 100%) fixed}
+header,#dashboard{width:min(91%,1120px);margin:auto}
+header{height:94px;gap:12px}
+#brand{cursor:pointer;flex:none}
+header .icon,header button:first-of-type{margin:0}
+header #theme{margin-left:auto}
+header nav{display:flex;gap:5px;margin-left:auto}
+nav button,#filters button{background:transparent;border:none;box-shadow:none;padding:12px 18px;font:16px pop;color:var(--muted);border-radius:24px}
+nav button[aria-current=page],nav button:hover,#filters button[aria-pressed=true]{color:var(--purple);background:#e8e1ff}
+#dashboard{padding:18px 0 30px}
+#dashboard h2,.line h2{margin:0;font:clamp(26px,2.4vw,32px) pop;letter-spacing:-.6px}
+.feature{display:grid;grid-template-columns:1.75fr 1fr;gap:24px}
+.paper,.heroBox,.gameCard{box-shadow:var(--shadow);border:0;border-radius:26px;background:var(--surface);padding:26px}
+.heroBox{position:relative;overflow:hidden;color:white;display:flex;align-items:center;padding:30px 5.5%;background:linear-gradient(115deg,#6144cb,#8a6cea 60%,#b5a2ff);min-height:260px;isolation:isolate}
+.hills{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.runner{position:absolute;right:1%;width:48%;max-height:90%;z-index:-1;bottom:10%}
+.dailyText{font:500 17px system-ui}
+.dailyText strong{display:flex;gap:8px;align-items:center;text-transform:uppercase;font:bold 12px system-ui;letter-spacing:1.4px}
+.dailyText h1{font-size:clamp(34px,3.8vw,52px);margin:18px 0 8px;letter-spacing:-.025em}
+#dailyBtn{background:#ffdf72;color:#382751;border:none;border-radius:28px;box-shadow:0 4px #f4b64d,0 8px 18px #3a178933;margin-top:24px;padding:13px 22px}
+.line,.weekdays,.metrics,.chart{display:flex;align-items:center;justify-content:space-between}
+#dashboard .paper h2{font-size:23px}
+.week{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.streak{border-radius:22px;background:#fff0df;color:#a64414;padding:7px 12px;font:15px pop}
+.weekdays,.metrics,.chart{text-align:center}
+.weekdays b{margin-top:8px;width:35px;height:35px;display:grid;place-items:center;background:var(--soft);border-radius:100%;font:15px pop}
+.weekdays .today b{box-shadow:inset 0 0 0 2px var(--purple);color:var(--purple)}
+.weekdays b.active,.weekdays .today b.active{background:#7050da;color:white}
+#dashboard small,.metrics small{font:600 13px system-ui;letter-spacing:0;color:var(--muted);margin:0}
+.metrics{border-top:1px solid var(--rule);padding-top:18px;gap:2px}
+.metrics div{font:22px pop;flex:1}
+.metrics div+div{border-left:1px solid var(--rule)}
+.metrics small{margin-top:3px}
+.libtop{margin:34px 0 19px}
+#filters{display:flex;gap:4px}
+#filters button{font:650 15px system-ui;padding:9px 18px}
+#filters button[aria-pressed=true]{background:#6849ce;color:white}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.gameCard{padding:9px 9px 16px;display:block;text-align:left;border-radius:21px}
+.gameCard span{display:grid;place-items:center;border-radius:15px;overflow:hidden;aspect-ratio:1.7}
+.gameCard svg{height:95%;width:100%;transition:transform .28s}
+.gameCard b,#cards .gameCard small{display:block;margin:11px 6px 0}
+.gameCard b{font:clamp(16px,1.65vw,20px) pop}
+#cards .gameCard small{margin-top:3px}
+.gameCard:focus-visible svg,.gameCard:hover svg{transform:rotate(-5deg) scale(1.09)}
+footer{margin-top:32px;text-align:center;font:14px system-ui;color:var(--muted)}
+#dashboard>h2{margin-bottom:20px}
+.chart{align-items:flex-end;height:155px}
+.chart i{display:block;background:#957bef;border-radius:7px;margin:6px auto;width:22px}
+.records{margin-top:24px}
+.records p,.badges p{max-width:none;font:15px/1.5 system-ui;margin:6px 0 13px}
+table{width:100%;border-collapse:collapse;font:600 15px system-ui}
+th,td{text-align:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+thead{color:var(--muted)}
+details{font:15px/1.6 system-ui;margin-top:16px;color:var(--muted)}
+summary{cursor:pointer;font-weight:bold}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.badges .paper{display:flex;gap:14px;align-items:center}
+.badges span{font-size:42px;filter:grayscale(1);opacity:.5}
+.won span{filter:none;opacity:1}
+.won{box-shadow:inset 0 0 0 2px #ffd577}
+#route{display:none}
+#route.hasWorkout,.focused #route{display:block;text-align:center;color:var(--purple);font:18px pop;margin:0 0 14px}
+.focused :is(#tabs,aside,.sky,#brand,#theme){display:none!important}
+.focused header{justify-content:center;height:60px}
+.focused main{padding:0 0 18px}
+.focused section{margin:0 auto}
+#prep{text-align:center;height:min(324px,55vw);display:grid;align-content:center;font:21px pop;color:var(--purple)}
+#prep b{font:70px pop}
+dialog{max-height:92svh}
+.step{display:flex;align-items:center;gap:10px;font:17px pop;padding:8px 0}
+.step b{background:var(--soft);border-radius:50%;width:30px;text-align:center;line-height:30px}
+.step.next b{background:#7757d7;color:white}
+.step em{font:600 14px system-ui;color:var(--muted);margin-left:auto}
+.results{text-align:center}
+.results h2,.results p{margin:6px 0}
+.results p{font-size:15px}
+.results button{margin-top:10px;padding:9px}
+.results .metrics{margin:14px 0}
+.earned{font:15px pop;color:var(--purple);margin-bottom:6px}
+.stars{color:#ffbd31;font-size:32px;letter-spacing:6px}
+.stars span{color:var(--soft)}
+.points{font:38px pop;color:var(--purple)}
+@keyframes reveal{from{transform:perspective(450px) rotateY(78deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){
+ .tile.open:not(:disabled):not(.tone),.tile.flash{animation:reveal .16s ease-out}
+ dialog[open],.gameCard,.stars,#prep b{animation:rise .23s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.gameCard svg{transition:none}}
+@media(max-width:1030px){
+ header{gap:7px}nav button{padding:10px;font-size:15px}header div{font-size:26px}
+ .feature{grid-template-columns:1.5fr 1fr;gap:14px}
+ .paper{padding:18px}.weekdays b{width:30px;height:30px}
+ #cards{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .badges{grid-template-columns:repeat(2,1fr)}
+ .heroBox{padding-left:4%;min-height:234px}
+ .dailyText{font-size:15px}
+}
+@media(max-width:880px){
+ .inGame header nav{display:none}
+ .runner{width:43%;right:0}
+ .feature{grid-template-columns:1.3fr 1fr}
+ .dailyText h1{font-size:30px}
+ #dailyBtn{font-size:16px}
+}
+@media(max-width:760px){
+ header{height:68px;gap:7px}
+ header div{font-size:24px;gap:4px}
+ header .icon{width:40px;height:40px}
+ #dashboard{padding:8px 0 calc(97px + env(safe-area-inset-bottom));max-width:570px}
+ header nav{position:fixed;bottom:0;left:0;right:0;z-index:5;justify-content:space-around;background:var(--surface);padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px #4831740d}
+ nav button{flex-direction:column;gap:3px;font:13px pop;min-width:21%;padding:7px 0;border-radius:15px}
+ .feature{grid-template-columns:1fr}
+ .heroBox{padding:21px 5%;min-height:188px;border-radius:22px}
+ .runner{width:46%;bottom:13%;right:-2%}
+ .dailyText h1{font-size:clamp(26px,7.5vw,39px);margin:13px 0 5px}
+ .dailyText{font-size:14px}
+ .dailyText strong{font-size:10px;letter-spacing:1px}
+ #dailyBtn{margin-top:16px;padding:10px 14px;font-size:15px}
+ .paper{padding:16px;border-radius:21px}
+ #dashboard .paper h2{font-size:20px}
+ .week{gap:12px}
+ .metrics{padding-top:12px}.metrics div{font-size:19px}
+ #dashboard small,.metrics small{font-size:12px}
+ .weekdays b{margin:5px auto 0}
+ .streak{font-size:14px;padding:5px 10px}
+ .libtop{margin:22px 0 12px;align-items:flex-start;flex-direction:column;gap:10px}
+ #filters{width:100%;justify-content:space-between}
+ #filters button{font-size:14px;padding:9px 3%;flex:auto}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gameCard{padding:7px 7px 13px}
+ .gameCard b{font-size:clamp(15px,4.35vw,19px);margin-top:8px}
+ .badges{grid-template-columns:1fr;gap:12px}
+ table{font-size:clamp(11px,3vw,15px)}
+ .inGame header{width:94%}
+ .inGame #brand{font-size:20px}
+ .inGame #brand svg{width:28px}
+ .inGame header .icon{width:37px;height:37px}
+ .inGame #theme{display:none}
+ .inGame #sound{margin-left:auto}
+ .focused #sound{margin:0}
+}
+@media(max-width:359px){
+ .inGame #brand{font-size:18px}
+ .heroBox{min-height:165px}.dailyText{font-size:12px}
+ .gameCard b{margin-left:2px;margin-right:0}
+}
+body.night{
+ --surface:#292742;--ink:#f7f4ff;--muted:#c7c1de;--purple:#c3afff;--soft:#3b3758;--rule:#484461;
+ color:var(--ink);background:linear-gradient(145deg,#19172b,#1d2039) fixed
+}
+.night .sky{opacity:.04}
+.night :is(section,dialog,.icon,dialog button):not(.yellow){background:var(--surface);color:var(--ink);border-color:var(--rule)}
+.night header #brand path{stroke:#302953}
+.night :is(p,small,#levels button){color:var(--muted)}
+.night :is(#levels,#prompt:not(:empty),#clock div,.stats .icon){background:var(--soft);color:var(--ink)}
+.night #levels button[aria-pressed=true],.night nav button[aria-current=page],.night nav button:hover{background:#57448e;color:white}
+.night :is(.stats i,.metrics div){border-color:var(--rule)}
+.night h1 span{color:var(--purple)}
+.night .tile.open{color:#302953}
+.night .streak{background:#503744;color:#ffd69e}
+.night .yellow{background:#7854dc}
+.night .heroBox{background:linear-gradient(135deg,#4a3294,#6447ae)}
+.night .hills{opacity:.6}
+dialog p,#dashboard p{width:100%;min-height:0;max-width:none}
+dialog p{overflow-wrap:anywhere}
+dialog h2{line-height:1.04}
+dialog.results{padding:21px}
+dialog.results p{margin:8px 0}
+#focusHint{display:none}
+.focused #focusHint:not(:empty){display:block;font:16px pop;text-align:center;margin-bottom:12px}
+@media(max-width:370px){
+ dialog{padding:17px}
+ dialog h2{font-size:26px}
+ .step{font-size:15px}
+ .metrics div{font-size:17px}
+ .results button{padding:7px}
+}
+#progress{height:5px;border-radius:8px;overflow:hidden;background:var(--soft);margin:-4px 0 16px}
+#progress i{display:block;height:100%;background:#48be9f;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){#progress i{transition:width .32s ease}}
+@media(max-width:760px){#progress{margin:-1px 0 11px}}
 </style>
 <svg class="sky" viewBox="0 0 1440 270" aria-hidden="true">
 <path fill="white" opacity=".42" d="M0 43Q110 18 153 126Q238 90 284 175Q365 132 447 226Q590 190 658 270H0ZM1440 0Q1330 10 1290 112Q1210 62 1140 176Q1050 122 978 234Q907 201 815 270H1440Z"/>
 <path fill="white" opacity=".64" d="M0 152Q56 129 118 201Q228 140 299 246Q375 214 415 270H0ZM1440 123Q1354 104 1313 197Q1197 155 1156 250Q1077 212 1021 270H1440Z"/>
 </svg>
-<header><div><svg width="40" height="42" viewBox="0 0 44 44"><path fill="#ffca38" stroke="#282039" stroke-width="2.5" d="M22 7Q34 -6 35 10Q51 12 38 24Q47 39 31 36Q21 50 15 36Q-2 40 6 24Q-5 12 10 11Q10 -4 22 7Z"/><path d="M16 17v4m11-4v4m-11 5q6 7 12 0" fill="none" stroke="#282039" stroke-linecap="round" stroke-width="3"/></svg>Memopop</div><button class=icon id=sound></button><button class=icon id=help aria-label="How to play">?</button></header>
-<main><aside>
+<header><div id=brand role=button tabindex=0 aria-label="Memopop home"><svg width="40" height="42" viewBox="0 0 44 44"><path fill="#ffca38" stroke="#282039" stroke-width="2.5" d="M22 7Q34 -6 35 10Q51 12 38 24Q47 39 31 36Q21 50 15 36Q-2 40 6 24Q-5 12 10 11Q10 -4 22 7Z"/><path d="M16 17v4m11-4v4m-11 5q6 7 12 0" fill="none" stroke="#282039" stroke-linecap="round" stroke-width="3"/></svg>Memopop</div><nav id=tabs aria-label="Main"></nav><button class=icon id=theme></button><button class=icon id=sound></button><button class=icon id=focusMode title="Focus mode"></button><button class=icon id=help aria-label="How to play">?</button></header>
+<div id=dashboard></div><main hidden><aside>
 <svg id=hero viewBox="0 0 320 216" fill="none" stroke="#282039" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <ellipse cx="157" cy="199" rx="98" ry="8" fill="#e9ddca" stroke="none"/>
 <path fill="#ffce3d" d="M46 23l7 17 17 6-17 6-7 18-6-18-17-6 17-6zM269 107l5 12 13 5-13 4-5 14-4-14-13-4 13-5z"/>
@@ -176,7 +363,7 @@ button:enabled:active{transform:translateY(2px)}
 <path stroke-width="10" d="M137 91v10m52-10v10"/><path fill="#282039" d="M151 106q12 4 24 0-11 28-24 0Z"/><path stroke="#fa618e" stroke-width="7" d="M119 107h8m72 0h8"/>
 </g></svg>
 <h1 id=title></h1><p id=hint aria-live=polite></p><button class=yellow id=games><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="13" y="2" width="7" height="7" rx="2"/><rect x="2" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Switch game</button></aside>
-<section><div id=levels role=group aria-label="Difficulty"><button aria-pressed=true>Beginner</button><button aria-pressed=false>Medium</button><button aria-pressed=false>Advanced</button></div><div class=stats><div><small id=l1>PAIRS</small><span id=count></span></div><i></i><div><small id=l2>MOVES</small><span id=moves></span></div><i></i><div><small>TIME</small><span id=timer></span></div><button class=icon id=reset aria-label="Restart game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button></div><div id=prompt aria-live=polite></div><div id=clock hidden><div><i id=bar></i></div><span id=left role=timer></span></div><div id=board></div><div id=actions></div></section></main>
+<section><div id=route></div><div id=levels role=group aria-label="Difficulty"><button aria-pressed=true>Beginner</button><button aria-pressed=false>Medium</button><button aria-pressed=false>Advanced</button></div><div class=stats><div><small id=l1>PAIRS</small><span id=count></span></div><i></i><div><small id=l2>MOVES</small><span id=moves></span></div><i></i><div><small>TIME</small><span id=timer></span></div><button class=icon id=reset aria-label="Restart game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button></div><div id=progress aria-hidden=true><i></i></div><div id=focusHint aria-live=polite></div><div id=prep hidden aria-live=polite></div><div id=prompt aria-live=polite></div><div id=clock hidden><div><i id=bar></i></div><span id=left role=timer></span></div><div id=board></div><div id=actions></div></section></main>
 <dialog id=modal></dialog>
 <script>
 const $=id=>document.getElementById(id),board=$('board'),modal=$('modal'),names=['Memory Match','Pattern Recall'],tips=['Flip two cards at a time. Remember where they are and find all 8 pairs.','Tap any tile to start. Watch the tiles light up, then repeat the sequence in order.']
@@ -191,17 +378,18 @@ function speaker(){
  $('sound').setAttribute('aria-label',enabled?'Mute sound':'Enable sound')
  $('sound').innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 9h4l5-5v16l-5-5H3z '+(enabled?'M16 9q3 3 0 6m3-9q6 6 0 12':'M16 10l5 5m0-5-5 5')+'"/></svg>'
 }
-speaker();$('sound').onclick=()=>{enabled=!enabled;speaker()
- if(mode>=7&&!finished&&window.AudioContext){
+speaker();$('sound').onclick=()=>{enabled=!enabled;speaker();save()
+ if(playing&&mode>=7&&!finished&&window.AudioContext){
  if(!enabled){
  ctx?.suspend()
- popup('Sound paused','These games need sound. Resume to keep playing.',[['Resume',()=>{$('sound').click()},'yellow'],['Switch game',()=>{init();choose()}]])
+ popup('Sound paused','These games need sound. Resume to keep playing.',[['Resume',()=>{$('sound').click()},'yellow'],['Back to games',()=>visit(1)]])
  }else if(!board.children.length)init()
  else ctx?.resume()
  }else beep()
 }
-modal.oncancel=e=>{if(!enabled&&mode>=7&&board.children.length&&!finished)e.preventDefault()}
+modal.oncancel=e=>{if(playing&&(!enabled&&mode>=7&&board.children.length&&!finished||finished))e.preventDefault()}
 function stats(){
+ $('progress').firstChild.style.width=pairs*12.5+'%'
  $('count').textContent=pairs+' / 8';$('moves').textContent=turns
 }
 function tick(){
@@ -214,7 +402,7 @@ const levels=['Beginner','Medium','Advanced'],seconds=[0,10,5]
 const levelButtons=[...$('levels').children]
 levelButtons.forEach((b,i)=>b.onclick=()=>{
  if(i===level)return
- level=i;document.body.classList.toggle("timed",i>0)
+ level=i;save();document.body.classList.toggle("timed",i>0)
  levelButtons.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
  init()
 })
@@ -266,6 +454,7 @@ function rules(){
  return 'You have '+time+' to study before the board changes automatically. Answers are untimed.'
 }
 function init(m=mode){
+ playing=true;game.hidden=false;dash.hidden=true;document.body.classList.add('inGame');$('prep').hidden=true;renderRoute(m)
  stopClock()
  document.body.classList.toggle('timed',level>0&&m!==1);clearTimeout(job);mode=m;start=first=null;pairs=turns=pos=0;locked=finished=false;path=[]
  $('title').innerHTML=names[m].replace(' ',' <br><span>')+'</span>';$('hint').textContent=tips[m]
@@ -277,7 +466,20 @@ function init(m=mode){
  if(window.AudioContext)action('Enable sound',()=>$('sound').click())
  return
  }
- if(m>=2)return round()
+ if(m>=2){
+ if(level&&m<9){
+ locked=true
+ if(m>=7){ctx??=new AudioContext();ctx.resume()}
+ let step=3
+ function ready(){
+ if(!step){$('prep').hidden=true;locked=false;return round()}
+ $('prep').hidden=false;$('prep').innerHTML='<span>'+names[m]+'</span><b>'+step--+'</b>Get ready'
+ later(ready,1000)
+ }
+ return ready()
+ }
+ return round()
+ }
  deck=Array.from('🍒🌻🐳🥑🍓🦋🍄🥝'.repeat(2))
  for(let i=15;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
  for(let i=0;i<(m?9:16);i++){
@@ -285,7 +487,7 @@ function init(m=mode){
  }
  board.style.gridTemplateColumns='repeat('+(m?3:4)+',1fr)'
 }
-function later(fn,t){job=setTimeout(()=>{if(mode>=7&&!enabled)later(fn,150);else fn()},t)}
+function later(fn,t){job=setTimeout(()=>{if(modal.open||document.hidden||mode>=7&&!enabled)later(fn,150);else fn()},t)}
 function play(i,b){
  if(locked||finished||b.classList.contains('open'))return
  start??=Date.now()
@@ -327,15 +529,11 @@ function show(retry=false){
  later(next,550)
 }
 function popup(title,msg,actions){
- modal.className='';modal.innerHTML='<h2>'+title+'</h2>'+(msg?'<p>'+msg+'</p>':'')
+ modal.className='';modal.innerHTML='<h2>'+title+'</h2>'+(msg.startsWith('<')?msg:'<p>'+msg+'</p>')
  for(const [label,action,style] of actions){
- const b=document.createElement('button');b.textContent=label;b.className=style||'';b.onclick=()=>{modal.close();action?.()};modal.append(b)
+ const b=document.createElement('button');b.textContent=label;b.className=style||'';b.onclick=()=>{if(!label.startsWith('Share '))modal.close();action?.()};modal.append(b)
  }
  modal.showModal()
-}
-function end(){
- finished=locked=true;tick();beep(950)
- if(modal.open)modal.close();popup('Great work!',levels[level]+' • '+(mode&&mode!==9?'8 rounds completed with '+turns+' errors':'8 pairs found in '+turns+' moves')+' in '+$('timer').textContent+'.',[['Play again',()=>init(),'yellow'],['Switch game',choose]])
 }
 names.push('Picture Codes','Missing Item','Star Map','Digit Rewind','Hidden Order','Sound Echo','Tune Twins','Sound Pairs')
 tips.push('Remember each picture’s number. Then pick the number for each picture.',
@@ -354,20 +552,7 @@ function mix(a){
  for(let i=a.length-1;i>0;i--){let j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-function choose(){
- modal.className='library'
- modal.innerHTML='<h2>Choose a game<button class="icon" aria-label="Close">×</button></h2><article></article>'
- modal.querySelector('button').onclick=()=>modal.close()
- names.forEach((name,i)=>{
- const b=document.createElement('button')
- b.innerHTML='<b>'+icons[i]+'</b>'+name+(i===mode?' ✓':'')
- b.className=i===mode?'chosen':i>=7?'audio':''
- b.onclick=()=>{modal.close();if(i!==mode||finished)init(i)}
- modal.querySelector('article').append(b)
- })
- modal.showModal()
-}
-$('games').onclick=choose
+$('games').onclick=()=>navigate(1)
 $('help').onclick=()=>popup('How to play',tips[mode]+' '+rules()+' Changing difficulty restarts the game.',[['Got it',null,'yellow']])
 $('reset').onclick=()=>init()
 function grid(cols,labels,handler,style=''){
@@ -403,7 +588,7 @@ function round(){
  actions.className="";actions.replaceChildren();locked=false;pos=0
  const n=3+level+Math.floor(pairs/2)
  if(mode===2){
- if(!pairs){pool=mix(items).slice(0,8);order=mix(range(8))}
+ if(!pairs&&!turns){pool=mix(items).slice(0,8);order=mix(range(8))}
  message('Study the picture codes')
  grid(4,pool.map((x,i)=>x+'<strong>'+(i+1)+'</strong>'),null,'mini open')
  study('Quiz me',quiz)
@@ -546,7 +731,238 @@ function listen(){
  }
  later(step,260)
 }
-init()
+// Navigation, app preferences and device-local game history
+const game=document.querySelector('main'),dash=$('dashboard')
+const key='memopop.v2'
+let playing=false,daily='',page=0,filter=0,canSave=true,data={}
+try{data=JSON.parse(localStorage.getItem(key))||{}}catch{canSave=false}
+const historyLog=Array.isArray(data.log)?data.log:[]
+enabled=data.sound!==false
+level=levels[data.level]?data.level:0
+levelButtons.forEach((b,i)=>b.setAttribute('aria-pressed',level===i))
+speaker()
+function save(){
+ try{
+ localStorage.setItem(key,JSON.stringify({log:historyLog,level,sound:enabled,dark:document.body.classList.contains('night')}))
+ canSave=true
+ }catch{canSave=false}
+}
+const paths={
+ Home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+ Games:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ Stats:'M4 20v-7h3v7zm7 0V4h3v16zm7 0V9h3v11z',
+ Awards:'M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v6m-5 1h10',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ focus:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ shrink:'M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6',
+ arrow:'M4 12h16m-7-7 7 7-7 7',
+ play:'M6 4v16l13-8Z',
+ tick:'M4 12l5 5L20 6',
+ date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+ time:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2'
+}
+const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`
+function toggleTheme(on){
+ document.body.classList.toggle('night',on)
+ $('theme').innerHTML=icon(on?'sun':'moon',22)
+ $('theme').title=on?'Use light mode':'Use dark mode'
+ $('theme').setAttribute('aria-label',$('theme').title)
+}
+toggleTheme(data.dark??matchMedia('(prefers-color-scheme: dark)').matches)
+$('theme').onclick=()=>{toggleTheme(!document.body.classList.contains('night'));save()}
+function focusView(on){
+ document.body.classList.toggle('focused',on)
+ $('focusMode').innerHTML=icon(on?'shrink':'focus')
+ $('focusMode').title=on?'Exit focus mode':'Focus mode'
+ $('focusMode').setAttribute('aria-label',$('focusMode').title)
+ $('focusMode').setAttribute('aria-pressed',on)
+}
+$('focusMode').onclick=()=>focusView(!document.body.classList.contains('focused'))
+$('brand').onclick=()=>navigate(0)
+$('brand').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate(0)}}
+const tabs=['Home','Games','Stats','Awards']
+$('tabs').innerHTML=tabs.map(t=>'<button>'+icon(t)+t+'</button>').join('')
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>navigate(i))
+function navigate(i){
+ if(playing&&!finished&&(start||pairs||turns)){
+ popup('Leave this game?','Your current game will end. Completed games stay saved.',[['Leave game',()=>visit(i),'yellow'],['Keep playing']])
+ }else visit(i)
+}
+function visit(i){
+ clearTimeout(job);stopClock();start=null;playing=false;daily='';finished=true
+ document.body.classList.remove('inGame','timed')
+ focusView(false);game.hidden=true;dash.hidden=false;page=i;filter=0
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-current',i===j?'page':'false'))
+ render();scrollTo(0,0)
+}
+function launch(i,date=''){
+ daily=date
+ Array.from($('tabs').children).forEach(b=>b.setAttribute('aria-current','false'))
+ scrollTo(0,0);init(i)
+}
+function renderRoute(m){
+ $('route').innerHTML=(daily?'Workout '+(completed(daily).length+1)+' / 5 · ':'')+names[m]
+ $('route').className=daily?'hasWorkout':''
+ $('games').lastChild.textContent=daily?'Leave workout':'Switch game'
+}
+function day(offset=0){
+ const d=new Date();d.setDate(d.getDate()+offset)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+const completed=date=>historyLog.filter(r=>r.workout===date)
+function lineup(date){
+ let seed=Number(date.replaceAll('-',''))
+ const pick=n=>{seed=seed*16807%2147483647;return seed%n}
+ const visual=[0,1,3,4],nums=[2,5,6]
+ return [visual.splice(pick(4),1)[0],nums.splice(pick(3),1)[0],7+pick(3),visual[pick(3)],nums[pick(2)]]
+}
+function streak(best=false){
+ const days=[...new Set(historyLog.map(r=>r.date))].sort()
+ let prev=-1,run=0,longest=0
+ for(const d of days){
+ const serial=Date.parse(d)/86400000
+ run=serial===prev+1?run+1:1;prev=serial;longest=Math.max(longest,run)
+ }
+ return best?longest:days.at(-1)>=day(-1)?run:0
+}
+const total=(rows,k)=>rows.reduce((s,r)=>s+r[k],0)
+const accuracy=rows=>rows.length?Math.round(100*rows.length*8/(8*rows.length+total(rows,'errors')))+'%':'—'
+const duration=s=>s<60?s+'s':s<3600?Math.floor(s/60)+'m '+s%60+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'
+const group=[1,1,2,1,1,2,2,3,3,3],groups=['All','Visual','Numbers','Audio']
+function badges(){
+ const log=historyLog,best=streak(true)
+ return [
+ ['🌱','First steps','Finish your first game',log.length>0],
+ ['🎯','Perfect round','Complete a game without mistakes',log.some(r=>!r.errors)],
+ ['🎧','Sound explorer','Play all three listening games',new Set(log.filter(r=>r.m>=7).map(r=>r.m)).size===3],
+ ['🏅','Daily five','Complete a daily workout',log.some(r=>r.fifth)],
+ ['🔥','On a roll','Play on three consecutive days',best>=3],
+ ['🌟','All-rounder','Finish all ten games',new Set(log.map(r=>r.m)).size===10],
+ ['🚀','Level up','Finish an Advanced game',log.some(r=>r.l===2)],
+ ['🏆','Full week','Play on seven consecutive days',best>=7],
+ ['💎','Dedicated','Complete 25 games',log.length>=25]
+ ]
+}
+function workout(date=day()){
+ const done=completed(date),plan=lineup(date),full=done.length===5
+ const list=plan.map((m,i)=>`<div class="step ${i===done.length?'next':''}"><b>${i<done.length?'✓':i+1}</b>${names[m]}<em>${done[i]?done[i].score+' pts':m>=7?'Audio':''}</em></div>`).join('')
+ const summary=full?'<p>'+total(done,'score')+' points · '+accuracy(done)+' accuracy · '+duration(total(done,'sec'))+'</p>':'<p>Five games, including one listening game. Each finish saves your place.</p>'
+ popup(full?'Workout complete!':'Daily workout',summary+list,full?[['Share workout',()=>shareResult('My Memopop workout • '+total(done,'score')+' points, '+accuracy(done)+' accuracy'),'yellow'],['Home',()=>visit(0)]]:[[done.length?'Resume workout':'Start first game',()=>launch(plan[done.length],date),'yellow'],['Back']])
+}
+async function shareResult(text){
+ const url='https://herico.github.io/memopop/'
+ if(navigator.share){try{await navigator.share({title:'Memopop',text,url});return}catch(e){if(e.name==='AbortError')return}}
+ let copied=false
+ try{await navigator.clipboard.writeText(text+' '+url);copied=true}catch{}
+ if(modal.open)modal.close()
+ popup(copied?'Score copied':'Share score',text+' '+url,[['Done',()=>visit(0),'yellow']])
+}
+function end(){
+ if(finished)return
+ stats();finished=locked=true;stopClock();tick();beep(950)
+ const errors=(mode===0||mode===9)?turns-8:turns,sec=Math.max(1,Math.floor((Date.now()-start)/1000))
+ const score=Math.round((900*8/(8+errors)+100*30/(30+sec))*[1,1.25,1.5][level])
+ const previous=Math.max(0,...historyLog.filter(r=>r.m===mode&&r.l===level).map(r=>r.score))
+ const old=badges(),date=day()
+ const valid=daily&&completed(daily).length<5&&lineup(daily)[completed(daily).length]===mode
+ const result={m:mode,l:level,date,errors,score,sec,workout:valid?daily:'',fifth:!!valid&&completed(daily).length===4}
+ historyLog.push(result);save()
+ const unlocked=badges().filter((b,i)=>b[3]&&!old[i][3])
+ const count=errors===0?3:errors<=3?2:1
+ const next=valid?completed(daily).length:0
+ const text=names[mode]+' • '+levels[level]+' • '+score+' points • '+accuracy([result])+' accuracy'
+ const body=`<div class="stars" aria-label="${count} stars">${'★'.repeat(count)}<span>${'★'.repeat(3-count)}</span></div>
+ <div class="points">${score} pts</div><strong>${score>previous?'Personal best!':'Best · '+previous+' pts'}</strong>
+ <p>${names[mode]} · ${levels[level]}</p>
+ <div class="metrics"><div>${accuracy([result])}<small>Accuracy</small></div><div>${errors}<small>Errors</small></div><div>${duration(sec)}<small>Time</small></div></div>
+ ${unlocked.map(b=>'<div class="earned">'+b[0]+' '+b[1]+' unlocked</div>').join('')}${canSave?'':'<p>Saved for this session only.</p>'}`
+ const buttons=valid?[[next===5?'View summary':'Next game · '+(next+1)+' / 5',()=>next===5?workout(daily):launch(lineup(daily)[next],daily),'yellow']]:[['Play again',()=>launch(mode),'yellow'],['Next game',()=>launch((mode+1)%10)]]
+ buttons.push(['Share score',()=>shareResult(text)],['Home',()=>visit(0)])
+ if(modal.open)modal.close()
+ popup(result.fifth?'Workout complete!':errors?'Well played!':'Perfect game!',body,buttons)
+ modal.className='results'
+}
+// Illustrated game library
+const artColors=['#ddd5ff','#bdece0','#ffdeac','#ffd4db','#c9ddff','#ebd5fa','#ffdeaf','#c5e7ff','#ffdbed','#caf0d7']
+const starShape='<path fill="#ffcf49" d="M0-22 7-8 22-6 11 5 14 21 0 14-14 21-11 5-22-6-7-8Z"/>'
+const noteShape='<path fill="#805aec" d="M-9 12v-28l29-6v27a8 7 0 1 1-6-7v-11l-17 4v20a8 7 0 1 1-6-6Z"/>'
+function art(m){
+ const tile=(x,y,r,c,v)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-20" y="-25" width="40" height="50" rx="8" fill="${c}"/>${v}</g>`
+ const num=n=>'<text y="10" font-size="32" text-anchor="middle" fill="#382856" stroke="none">'+n+'</text>'
+ const heart='<path fill="#ff7990" d="M0 13C-31-4-10-19 0-8 10-19 31-4 0 13Z"/>'
+ const art=[
+ tile(-14,0,-16,'#a791ff',heart)+tile(14,3,14,'#fff',heart),
+ range(9).map(i=>`<rect x="${i%3*21-30}" y="${Math.floor(i/3)*21-30}" width="17" height="17" rx="5" fill="${[2,4,6].includes(i)?'#ffc543':'white'}"/>`).join(''),
+ tile(-17,0,-12,'#fff','<path fill="#fc7866" d="M0-9C-19-18-17 15-3 13Q0 12 3 13C17 15 19-18 0-9Z"/><path d="M0-10Q1-19 9-17" />')+tile(17,2,11,'#ffcb51',num(7)),
+ '<g transform="rotate(-40)"><rect x="-6" y="12" width="12" height="32" rx="6" fill="#9d87ff"/><circle cy="-9" r="25" fill="#fff"/><g transform="translate(0 -10)">'+num('?')+'</g></g>',
+ '<g transform="rotate(10) scale(1.38)">'+starShape+'<path d="M-6 0v2m12-2v2m-9 3q3 4 6 0" fill="none"/></g>',
+ '<path d="M-24-13a28 28 0 1 1-1 26M-25-30v18h18" stroke-width="7" stroke="#48316c" fill="none"/>'+num('3'),
+ tile(-20,1,-14,'#fff',num(1))+tile(20,1,14,'#fff',num(3))+tile(0,5,0,'#ffb27b',num(2)),
+ '<path d="M-30 6v-8a30 30 0 0 1 60 0v8h-8v-8a22 22 0 0 0-44 0v8Z" fill="#fff"/><rect x="-36" y="-6" width="19" height="32" rx="8" fill="#9571ef"/><rect x="17" y="-6" width="19" height="32" rx="8" fill="#9571ef"/><path d="M-9 12V3M0 19V-6M9 12V3" stroke-width="4"/>',
+ '<g transform="rotate(9) scale(1.4)">'+noteShape+'</g>',
+ tile(-17,0,-12,'#92dabc','<g transform="scale(.68)">'+noteShape+'</g>')+tile(17,0,12,'white','<g transform="scale(.68)">'+noteShape+'</g>')
+ ]
+ return `<svg viewBox="-76 -47 152 94" aria-hidden="true" stroke="#372953" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="35" rx="35" ry="5" opacity=".12" stroke="none"/><path fill="white" stroke="none" d="M-53-27l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM50 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>${art[m]}</svg>`
+}
+function landscape(){
+ return `<svg class="hills" viewBox="0 0 720 260" preserveAspectRatio="none" aria-hidden="true">
+ <g fill="#fff" opacity=".35"><path d="M590 76q12-25 34-21 17-44 56-13 25-2 33 34Z"/><path d="M306 102q7-19 26-18 15-31 45-6 26 0 29 24Z"/></g>
+ <path fill="#baa2ff" d="M0 226Q130 158 265 202T490 177Q595 90 720 152V260H0"/>
+ <path fill="#9277ef" d="M0 195Q126 165 274 227Q420 282 556 201Q656 131 720 175V260H0"/>
+ <path fill="#7353d4" d="M0 227Q148 172 290 237T540 230Q620 198 720 219V260H0"/>
+ <path fill="none" stroke="#ffe199" stroke-width="9" stroke-linecap="round" d="M640 195l-9-64m40 69 14-43"/>
+ <path fill="white" d="M380 21l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+ </svg>`+$('hero').outerHTML.replace('id="hero"','class="runner"')
+}
+function weekly(){
+ const days=range(7).map(i=>day(i-6)),log=historyLog.filter(r=>days.includes(r.date))
+ return `<div class="paper week"><div class="line"><h2>Last 7 days</h2><strong class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</strong></div>
+ <div class="weekdays">${days.map((d,i)=>{
+ const active=log.some(r=>r.date===d)
+ return `<div class="${i===6?'today':''}" aria-label="${d} ${active?'played':'no games'}"><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small><b class="${active?'active':''}">${active?icon('tick',16):Number(d.slice(-2))}</b></div>`
+ }).join('')}</div>
+ <div class="metrics"><div>${log.length}<small>Games</small></div><div>${accuracy(log)}<small>Accuracy</small></div><div>${duration(total(log,'sec'))}<small>Play time</small></div></div></div>`
+}
+function banner(){
+ const count=completed(day()).length
+ return `<div class="heroBox">${landscape()}<div class="dailyText"><strong>${icon('date',16)} ${new Date().toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'})}</strong>
+ <h1>Daily workout</h1><div>${count===5?'All 5 games complete':count?count+' of 5 games complete':'5 games · About 5 minutes'}</div>
+ <button id="dailyBtn">${icon(count===5?'Awards':'play',17)}${count===5?'View results':count?'Resume workout':'Start workout'}</button></div></div>`
+}
+function library(){
+ return `<div class="line libtop"><h2>${page?'All games':'Game library'}</h2><div id="filters">${groups.map((g,i)=>'<button aria-pressed="'+(filter===i)+'">'+g+'</button>').join('')}</div></div><div id="cards"></div>`
+}
+function fillCards(){
+ $('cards').innerHTML=names.map((n,i)=>filter&&filter!==group[i]?'':`<button class="gameCard" data-game="${i}"><span style="background:${artColors[i]}">${art(i)}</span><b>${n}</b><small>${groups[group[i]]}</small></button>`).join('')
+ for(const b of $('cards').children)b.onclick=()=>launch(+b.dataset.game)
+}
+function report(){
+ const log=historyLog,days=range(7).map(i=>day(i-6)),scores=days.map(d=>log.filter(r=>r.date===d).length)
+ return `<h2>Your stats</h2><div class="feature">${weekly()}<div class="paper"><h2>Games per day</h2><div class="chart">${days.map((d,i)=>`<div>${scores[i]}<i style="height:${4+scores[i]*85/Math.max(1,...scores)}px"></i><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small></div>`).join('')}</div></div></div>
+ <div class="paper records"><h2>Personal bests</h2><p>${log.length} games · ${accuracy(log)} accuracy · ${duration(total(log,'sec'))} played overall</p>
+ <table><thead><tr><th>Game</th>${levels.map(l=>'<th>'+l+'</th>').join('')}</tr></thead><tbody>${names.map((n,m)=>'<tr><th>'+n+'</th>'+levels.map((_,l)=>'<td>'+(Math.max(0,...log.filter(r=>r.m===m&&r.l===l).map(r=>r.score))||'—')+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ <details><summary>How scoring works</summary>Each game has eight pairs or rounds. Accuracy is eight divided by total attempts, including mistakes and missed deadlines. Accuracy earns up to 900 points and speed adds up to 100. Medium multiplies the score by 1.25 and Advanced by 1.5. Time starts with your first action or study countdown.</details></div>`
+}
+function awards(){
+ const list=badges()
+ return `<div class="line"><h2>Awards</h2><strong>${list.filter(b=>b[3]).length} / ${list.length} unlocked</strong></div><div class="badges">${list.map(([emoji,title,desc,won])=>`<div class="paper ${won?'won':''}"><span>${emoji}</span><div><h2>${title}</h2><p>${desc}</p><small>${won?'Unlocked':'Locked'}</small></div></div>`).join('')}</div>`
+}
+function render(){
+ dash.innerHTML=[()=>'<div class="feature">'+banner()+weekly()+'</div>'+library(),library,report,awards][page]()+'<footer>'+(canSave?'Progress is saved in this browser.':'Storage unavailable. Progress lasts until you close or reload this page.')+'</footer>'
+ if(!page)$('dailyBtn').onclick=()=>workout()
+ if(page<2){
+ fillCards()
+ const buttons=Array.from($('filters').children)
+ buttons.forEach((b,i)=>b.onclick=()=>{filter=i;buttons.forEach((t,j)=>t.setAttribute('aria-pressed',j===i));fillCards()})
+ }
+}
+let renderedOn=day()
+setInterval(()=>{if(!playing&&renderedOn!==day()){renderedOn=day();render()}},30000)
+function focusHint(){$('focusHint').textContent=mode===1?$('hint').textContent:''}
+new MutationObserver(focusHint).observe($('hint'),{childList:true})
+save();visit(0)
+
 </script></html>
 <!--Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 
