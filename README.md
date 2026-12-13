@@ -2,6 +2,10 @@
 
 [Play Memopop](https://herico.github.io/memopop/) or download `index.html` and open it in a modern browser. All ten games run without a build step or external assets.
 
+## Languages
+
+Choose **English**, **Español** or **Français** from the language menu in the dashboard header. The app starts with the first supported language in the browser’s preferences and falls back to English. A manual selection is saved in this browser. Progress, scores and awards are shared across languages.
+
 ## Play
 
 - **Home** offers a daily workout of five games, including a listening game. Each finished game saves your place for the day.

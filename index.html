@@ -340,12 +340,69 @@ dialog.results p{margin:8px 0}
 #progress i{display:block;height:100%;background:#48be9f;border-radius:8px}
 @media(prefers-reduced-motion:no-preference){#progress i{transition:width .32s ease}}
 @media(max-width:760px){#progress{margin:-1px 0 11px}}
+#locale{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex:none;height:44px;padding:0 12px;border-radius:22px;background:var(--surface);color:var(--muted);box-shadow:var(--lift);font:16px pop;cursor:pointer;margin-left:auto}
+#locale select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#locale:focus-within{outline:3px solid var(--purple);outline-offset:3px}
+#locale svg path{stroke:currentColor}
+#locale:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;padding:2px;transform:translateY(-1px) rotate(45deg)}
+body:not(.inGame) header #theme{margin-left:0}
+.inGame #locale{display:none}
+html:not(:lang(en)) #board .answer{font-size:5.35cqw}
+html:not(:lang(en)) #board .tone{font-size:6cqw}
+html:not(:lang(en)) .gameCard b{font-size:clamp(15px,1.5vw,19px)}
+html:not(:lang(en)) .step{gap:7px;font-size:16px}
+html:not(:lang(en)) .step em{font-size:13px}
+html:not(:lang(en)) .metrics small{font-size:12px}
+html:not(:lang(en)) .stats small{letter-spacing:.25px}
+html:not(:lang(en)) #levels button{font-size:15px}
+html:not(:lang(en)) .stats div{min-width:24%}
+@media(min-width:761px){
+ html:not(:lang(en)) aside h1{font-size:min(5.15vw,63px)}
+ html:not(:lang(en)) .inGame header nav button{padding-inline:10px}
+}
+@media(min-width:761px) and (max-width:970px){
+ html:not(:lang(en)) header nav button{padding:9px;gap:5px;font-size:14px}
+ html:not(:lang(en)) header nav button svg{display:none}
+ html:not(:lang(en)) #dashboard .week h2{font-size:19px}
+ html:not(:lang(en)) .streak{padding:6px 9px}
+}
+@media(max-width:760px){
+ #locale{padding:0 10px;height:40px;font-size:15px}
+ html:not(:lang(en)) .gameCard b{font-size:clamp(14px,4vw,19px);margin-inline:2px}
+ html:not(:lang(en)) .dailyText h1{font-size:clamp(25px,7vw,39px)}
+ html:not(:lang(en)) #filters button{padding-inline:2%}
+ html:not(:lang(en)) #levels button{font-size:clamp(12px,3.55vw,16px)}
+ html:not(:lang(en)) .stats small{font-size:clamp(9px,2.7vw,11px)}
+ html:not(:lang(en)) aside h1{font-size:clamp(21px,6.3vw,34px)}
+ html:not(:lang(en)) body.timed aside h1{font-size:clamp(17px,5vw,26px)}
+ html:not(:lang(en)) #games{font-size:14px;padding:10px 12px}
+ html:not(:lang(en)) #games svg{width:15px}
+ html:not(:lang(en)) .records table{table-layout:fixed;font-size:clamp(10px,2.95vw,15px)}
+ html:not(:lang(en)) th:first-child{width:30%}
+ html:lang(fr) th:nth-child(3){width:27%}
+ html:lang(fr) th:nth-child(2){width:22%}
+ html:lang(fr) #dashboard .chart small,html:lang(fr) #dashboard .weekdays small{font-size:11px}
+}
+@media(max-width:389px){
+ #locale svg{display:none}
+ #locale{padding:0 9px}
+ header{gap:5px;width:94%}
+ #brand{font-size:21px}
+ html:not(:lang(en)) #dashboard .week h2{font-size:18px}
+ html:not(:lang(en)) .step{font-size:14px}
+ html:not(:lang(en)) body.timed #games svg{display:none}
+ html:not(:lang(en)) body.timed #games{font-size:12px;padding:8px}
+ html:not(:lang(en)) .stats small:before{display:none}
+ html:not(:lang(en)) #dailyBtn{font-size:13px;padding:11px}
+ html:not(:lang(en)) .records{padding:12px 8px}
+ html:not(:lang(en)) nav button{font-size:12px}
+}
 </style>
 <svg class="sky" viewBox="0 0 1440 270" aria-hidden="true">
 <path fill="white" opacity=".42" d="M0 43Q110 18 153 126Q238 90 284 175Q365 132 447 226Q590 190 658 270H0ZM1440 0Q1330 10 1290 112Q1210 62 1140 176Q1050 122 978 234Q907 201 815 270H1440Z"/>
 <path fill="white" opacity=".64" d="M0 152Q56 129 118 201Q228 140 299 246Q375 214 415 270H0ZM1440 123Q1354 104 1313 197Q1197 155 1156 250Q1077 212 1021 270H1440Z"/>
 </svg>
-<header><div id=brand role=button tabindex=0 aria-label="Memopop home"><svg width="40" height="42" viewBox="0 0 44 44"><path fill="#ffca38" stroke="#282039" stroke-width="2.5" d="M22 7Q34 -6 35 10Q51 12 38 24Q47 39 31 36Q21 50 15 36Q-2 40 6 24Q-5 12 10 11Q10 -4 22 7Z"/><path d="M16 17v4m11-4v4m-11 5q6 7 12 0" fill="none" stroke="#282039" stroke-linecap="round" stroke-width="3"/></svg>Memopop</div><nav id=tabs aria-label="Main"></nav><button class=icon id=theme></button><button class=icon id=sound></button><button class=icon id=focusMode title="Focus mode"></button><button class=icon id=help aria-label="How to play">?</button></header>
+<header><div id=brand role=button tabindex=0 aria-label="Memopop home"><svg width="40" height="42" viewBox="0 0 44 44"><path fill="#ffca38" stroke="#282039" stroke-width="2.5" d="M22 7Q34 -6 35 10Q51 12 38 24Q47 39 31 36Q21 50 15 36Q-2 40 6 24Q-5 12 10 11Q10 -4 22 7Z"/><path d="M16 17v4m11-4v4m-11 5q6 7 12 0" fill="none" stroke="#282039" stroke-linecap="round" stroke-width="3"/></svg>Memopop</div><nav id=tabs aria-label="Main"></nav><label id=locale><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span id=langCode></span><select id=language aria-label="Language"><option lang=en value=en>English</option><option lang=es value=es>Español</option><option lang=fr value=fr>Français</option></select></label><button class=icon id=theme></button><button class=icon id=sound></button><button class=icon id=focusMode title="Focus mode"></button><button class=icon id=help aria-label="How to play">?</button></header>
 <div id=dashboard></div><main hidden><aside>
 <svg id=hero viewBox="0 0 320 216" fill="none" stroke="#282039" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <ellipse cx="157" cy="199" rx="98" ry="8" fill="#e9ddca" stroke="none"/>
@@ -366,6 +423,206 @@ dialog.results p{margin:8px 0}
 <section><div id=route></div><div id=levels role=group aria-label="Difficulty"><button aria-pressed=true>Beginner</button><button aria-pressed=false>Medium</button><button aria-pressed=false>Advanced</button></div><div class=stats><div><small id=l1>PAIRS</small><span id=count></span></div><i></i><div><small id=l2>MOVES</small><span id=moves></span></div><i></i><div><small>TIME</small><span id=timer></span></div><button class=icon id=reset aria-label="Restart game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button></div><div id=progress aria-hidden=true><i></i></div><div id=focusHint aria-live=polite></div><div id=prep hidden aria-live=polite></div><div id=prompt aria-live=polite></div><div id=clock hidden><div><i id=bar></i></div><span id=left role=timer></span></div><div id=board></div><div id=actions></div></section></main>
 <dialog id=modal></dialog>
 <script>
+// Translation pairs are ordered Spanish, French. English keys are the fallback.
+const translations={
+ "Language":["Idioma", "Langue"],
+ "Memory games":["Juegos de memoria", "Jeux de mémoire"],
+ "Memopop home":["Inicio de Memopop", "Accueil Memopop"],
+ "Main":["Principal", "Navigation principale"],
+ "Home":["Inicio", "Accueil"],
+ "Games":["Juegos", "Jeux"],
+ "Stats":["Estadísticas", "Stats"],
+ "Awards":["Logros", "Trophées"],
+ "Use light mode":["Activar modo claro", "Activer le mode clair"],
+ "Use dark mode":["Activar modo oscuro", "Activer le mode sombre"],
+ "Exit focus mode":["Salir del modo concentración", "Quitter le mode concentration"],
+ "Focus mode":["Modo concentración", "Mode concentration"],
+ "Mute sound":["Silenciar", "Couper le son"],
+ "Enable sound":["Activar sonido", "Activer le son"],
+ "Sound paused":["Sonido en pausa", "Son en pause"],
+ "These games need sound. Resume to keep playing.":["Estos juegos requieren sonido. Pulsa «Continuar» para seguir jugando.", "Ces jeux nécessitent du son. Appuie sur « Reprendre » pour continuer."],
+ "Resume":["Continuar", "Reprendre"],
+ "Back to games":["Volver a los juegos", "Retour aux jeux"],
+ "Sound is muted":["El sonido está desactivado", "Le son est coupé"],
+ "Audio unavailable in this browser":["El audio no está disponible en este navegador", "Le son est indisponible dans ce navigateur"],
+ "Restart game":["Reiniciar partida", "Recommencer la partie"],
+ "Switch game":["Cambiar de juego", "Changer de jeu"],
+ "Leave workout":["Salir del reto", "Quitter le défi"],
+ "Leave this game?":["¿Salir de la partida?", "Quitter la partie ?"],
+ "Your current game will end. Completed games stay saved.":["Se perderá la partida actual. Las partidas terminadas seguirán guardadas.", "La partie en cours va prendre fin. Les parties terminées resteront enregistrées."],
+ "Leave game":["Salir", "Quitter"],
+ "Keep playing":["Seguir jugando", "Continuer à jouer"],
+ "Difficulty":["Dificultad", "Difficulté"],
+ "Beginner":["Principiante", "Débutant"],
+ "Medium":["Intermedio", "Intermédiaire"],
+ "Advanced":["Avanzado", "Avancé"],
+ "ROUNDS":["RONDAS", "MANCHES"],
+ "PAIRS":["PAREJAS", "PAIRES"],
+ "ERRORS":["ERRORES", "ERREURS"],
+ "MOVES":["JUGADAS", "COUPS"],
+ "TIME":["TIEMPO", "TEMPS"],
+ "Get ready":["Prepárate", "En place !"],
+ "Tile":["Casilla", "Case"],
+ "How to play":["Cómo jugar", "Comment jouer"],
+ "Got it":["Entendido", "Compris"],
+ "Changing difficulty restarts the game.":["Cambiar la dificultad reinicia la partida.", "Changer de niveau relance la partie."],
+ "Each round adds one tap.":["Cada ronda añade un toque.", "Chaque manche ajoute une touche à la suite."],
+ "Turn up your device volume.":["Sube el volumen del dispositivo.", "Monte le volume de ton appareil."],
+ "Each two flips count as one move.":["Cada dos cartas que voltees cuentan como una jugada.", "Deux cartes retournées comptent pour un coup."],
+ "Take as much study time as you need.":["Tómate el tiempo que necesites para memorizar.", "Prends tout le temps nécessaire pour mémoriser."],
+ "Choose the second card within {n} seconds. Running out of time costs one move.":["Tienes {n} segundos para elegir la segunda carta. Si se acaba el tiempo, pierdes una jugada.", "Tu as {n} secondes pour choisir la deuxième carte. Si le temps est écoulé, tu perds un coup."],
+ "Patterns start with {n} taps and play faster. Each round adds one tap.":["Las secuencias empiezan con {n} toques y se muestran más rápido. Cada ronda añade un toque.", "Les suites commencent par {n} touches et défilent plus vite. Chaque manche ajoute une touche."],
+ "The first sequence plays after {n} seconds. Later rounds start automatically. Listen closely, as you can only replay after an error.":["La primera secuencia suena al cabo de {n} segundos. Las siguientes rondas empiezan solas. Solo podrás volver a escucharla si te equivocas.", "La première suite démarre après {n} secondes. Les manches suivantes commencent automatiquement. Tu ne peux réécouter la suite qu’en cas d’erreur."],
+ "You have {n} seconds to study before the board changes automatically. Answers are untimed.":["Tienes {n} segundos para memorizar antes de que cambie el tablero. No hay límite de tiempo para responder.", "Tu as {n} secondes pour mémoriser le plateau avant qu’il change. Tu peux ensuite répondre sans limite de temps."],
+ "Memory Match":["Busca parejas", "Jeu de paires"],
+ "Pattern Recall":["Repite la serie", "Suite lumineuse"],
+ "Picture Codes":["Códigos visuales", "Codes imagés"],
+ "Missing Item":["¿Qué falta?", "Objet manquant"],
+ "Star Map":["Mapa estelar", "Ciel étoilé"],
+ "Digit Rewind":["Cifras al revés", "Chiffres inversés"],
+ "Hidden Order":["Orden oculto", "Ordre caché"],
+ "Sound Echo":["Eco sonoro", "Écho sonore"],
+ "Tune Twins":["Melodías gemelas", "Airs jumeaux"],
+ "Sound Pairs":["Parejas sonoras", "Paires sonores"],
+ "Flip two cards at a time. Remember where they are and find all 8 pairs.":["Voltea dos cartas a la vez. Recuerda dónde están y encuentra las 8 parejas.", "Retourne deux cartes à la fois. Retiens leur position et retrouve les 8 paires."],
+ "Tap any tile to start. Watch the tiles light up, then repeat the sequence in order.":["Toca una casilla para empezar. Observa cómo se iluminan las casillas y repite la secuencia en orden.", "Touche une case pour commencer. Observe les cases qui s’allument, puis reproduis la suite dans l’ordre."],
+ "Remember each picture’s number. Then pick the number for each picture.":["Memoriza el número de cada imagen. Después elige el número que le corresponde.", "Mémorise le numéro de chaque image. Choisis ensuite le numéro qui lui correspond."],
+ "Study the pictures. Find the one that disappears when the rest shuffle.":["Observa las imágenes. Descubre cuál desaparece cuando las demás cambian de sitio.", "Observe les images. Trouve celle qui disparaît quand les autres changent de place."],
+ "Remember where the stars are. Find them all after they disappear.":["Recuerda dónde están las estrellas. Encuéntralas todas cuando desaparezcan.", "Mémorise la position des étoiles. Retrouve-les toutes après leur disparition."],
+ "Memorize the digits. Enter them backwards, starting with the last one.":["Memoriza las cifras. Escríbelas al revés, empezando por la última.", "Mémorise les chiffres. Saisis-les en sens inverse, en commençant par le dernier."],
+ "Remember the positions. Tap the hidden numbers from lowest to highest.":["Recuerda las posiciones. Toca los números ocultos de menor a mayor.", "Retiens les positions. Touche les nombres cachés du plus petit au plus grand."],
+ "Try the four sounds. Listen to a pattern, then play it back in order.":["Prueba los cuatro sonidos. Escucha la secuencia y repítela en orden.", "Essaie les quatre sons. Écoute une suite, puis reproduis-la dans l’ordre."],
+ "Listen to two short tunes. Decide if every note was the same.":["Escucha dos melodías cortas. Decide si todas las notas son iguales.", "Écoute deux courtes mélodies. Détermine si toutes les notes sont identiques."],
+ "Tap cards to hear their sounds. Find all eight pairs by ear.":["Toca las cartas para escucharlas. Encuentra las ocho parejas de oído.", "Touche les cartes pour écouter les sons. Retrouve les huit paires à l’oreille."],
+ "Try again. Watch the same pattern.":["Inténtalo de nuevo. Observa la misma secuencia.", "Essaie encore. Regarde à nouveau la même suite."],
+ "Watch carefully… {n} taps to remember.":["Observa bien… Memoriza {n} toques.", "Regarde bien… {n} touches à retenir."],
+ "Your turn! Repeat all {n} taps in order.":["¡Tu turno! Repite los {n} toques en orden.", "À toi ! Reproduis les {n} touches dans l’ordre."],
+ "Nice work!":["¡Muy bien!", "Bravo !"],
+ "Try again":["Inténtalo de nuevo", "Essaie encore"],
+ "Study the picture codes":["Memoriza los códigos", "Mémorise les codes"],
+ "Quiz me":["Empezar prueba", "Commencer le test"],
+ "Which number goes with {n}?":["¿Qué número corresponde a {n}?", "Quel numéro correspond à {n} ?"],
+ "Remember these pictures":["Memoriza estas imágenes", "Mémorise ces images"],
+ "Hide one":["Ocultar una", "Masquer une image"],
+ "Which picture is missing?":["¿Qué imagen falta?", "Quelle image manque ?"],
+ "Remember the stars":["Memoriza las estrellas", "Mémorise les étoiles"],
+ "Remember the numbers":["Memoriza los números", "Mémorise les nombres"],
+ "Hide tiles":["Ocultar casillas", "Masquer les cases"],
+ "Stars left":["Estrellas restantes", "Étoiles restantes"],
+ "Find {n}":["Busca el {n}", "Trouve le {n}"],
+ "Read left to right":["Lee de izquierda a derecha", "Lis de gauche à droite"],
+ "Hide digits":["Ocultar cifras", "Masquer les chiffres"],
+ "Backwards":["Al revés", "À l’envers"],
+ "Tap two cards to compare":["Toca dos cartas para comparar", "Touche deux cartes pour comparer"],
+ "Tap a pad to try its sound":["Toca un botón para oír su sonido", "Touche un bouton pour écouter le son"],
+ "Ready for two tunes?":["¿Escuchamos dos melodías?", "On écoute deux mélodies ?"],
+ "Same":["Iguales", "Identiques"],
+ "Different":["Distintas", "Différentes"],
+ "Play pattern":["Oír secuencia", "Écouter la suite"],
+ "Play tunes":["Oír melodías", "Écouter les mélodies"],
+ "Try the pads before playback":["Prueba los botones antes de empezar", "Teste les sons avant de commencer"],
+ "Tunes start in…":["Las melodías empiezan en…", "Les mélodies commencent dans…"],
+ "Low":["Grave", "Grave"],
+ "Drop":["Caída", "Chute"],
+ "Mid":["Medio", "Médium"],
+ "High":["Agudo", "Aigu"],
+ "Listen carefully…":["Escucha con atención…", "Écoute bien…"],
+ "Tune {n} of 2":["Melodía {n} de 2", "Mélodie {n} sur 2"],
+ "Next tune…":["Siguiente melodía…", "Mélodie suivante…"],
+ "Replay":["Volver a oír", "Réécouter"],
+ "Your turn":["Tu turno", "À toi"],
+ "Did the tunes match?":["¿Eran iguales las melodías?", "Les mélodies étaient-elles identiques ?"],
+ "All":["Todos", "Tous"],
+ "Visual":["Visual", "Visuel"],
+ "Numbers":["Números", "Nombres"],
+ "Audio":["Audio", "Audio"],
+ "First steps":["Primeros pasos", "Premiers pas"],
+ "Finish your first game":["Termina tu primera partida", "Termine ta première partie"],
+ "Perfect round":["Ronda perfecta", "Sans faute"],
+ "Complete a game without mistakes":["Termina una partida sin errores", "Termine une partie sans erreur"],
+ "Sound explorer":["Exploración sonora", "Oreille curieuse"],
+ "Play all three listening games":["Juega a los tres juegos de audio", "Joue aux trois jeux d’écoute"],
+ "Daily five":["Cinco al día", "Cinq sur cinq"],
+ "Complete a daily workout":["Completa un reto diario", "Termine un défi du jour"],
+ "On a roll":["En racha", "En série"],
+ "Play on three consecutive days":["Juega tres días seguidos", "Joue trois jours de suite"],
+ "All-rounder":["Todoterreno", "Jeu complet"],
+ "Finish all ten games":["Termina los diez juegos", "Termine les dix jeux"],
+ "Level up":["Sube de nivel", "Niveau supérieur"],
+ "Finish an Advanced game":["Termina una partida en nivel avanzado", "Termine une partie en mode avancé"],
+ "Full week":["Semana completa", "Semaine complète"],
+ "Play on seven consecutive days":["Juega siete días seguidos", "Joue sept jours de suite"],
+ "Dedicated":["Constancia", "Persévérance"],
+ "Complete 25 games":["Termina 25 partidas", "Termine 25 parties"],
+ "Workout":["Reto", "Défi"],
+ "Five games, including one listening game. Each finish saves your place.":["Cinco juegos, uno de ellos de audio. Tu progreso se guarda tras cada partida.", "Cinq jeux, dont un jeu d’écoute. Ta progression est enregistrée après chaque partie."],
+ "Workout complete!":["¡Reto completado!", "Défi réussi !"],
+ "Daily workout":["Reto diario", "Défi du jour"],
+ "Share workout":["Compartir reto", "Partager le défi"],
+ "My Memopop workout":["Mi reto de Memopop", "Mon défi Memopop"],
+ "Resume workout":["Continuar reto", "Reprendre le défi"],
+ "Start first game":["Empezar a jugar", "Lancer le premier jeu"],
+ "Back":["Volver", "Retour"],
+ "Score copied":["Puntuación copiada", "Score copié"],
+ "Share score":["Compartir resultado", "Partager le score"],
+ "Done":["Listo", "Terminé"],
+ "points":["puntos", "points"],
+ "Personal best!":["¡Récord personal!", "Record personnel !"],
+ "Best":["Récord", "Record"],
+ "Accuracy":["Aciertos", "Précision"],
+ "Errors":["Errores", "Erreurs"],
+ "Time":["Tiempo", "Temps"],
+ "Saved for this session only.":["Solo se guardará durante esta sesión.", "Enregistrement limité à cette session."],
+ "View summary":["Ver resumen", "Voir le bilan"],
+ "Next game":["Siguiente juego", "Jeu suivant"],
+ "Play again":["Volver a jugar", "Rejouer"],
+ "Well played!":["¡Bien jugado!", "Bien joué !"],
+ "Perfect game!":["¡Partida perfecta!", "Partie parfaite !"],
+ "Last 7 days":["Últimos 7 días", "7 derniers jours"],
+ "day":["día", "jour"],
+ "days":["días", "jours"],
+ "played":["con partidas", "activité"],
+ "no games":["sin partidas", "aucune partie"],
+ "Play time":["Tiempo", "Durée"],
+ "All 5 games complete":["5 de 5 juegos completados", "5 jeux sur 5 terminés"],
+ "{n} of 5 games complete":["{n} de 5 juegos completados", "Progression · {n} sur 5"],
+ "5 games · About 5 minutes":["5 juegos · Unos 5 minutos", "5 jeux · Environ 5 min"],
+ "View results":["Ver resultados", "Voir le bilan"],
+ "Start workout":["Empezar reto", "Lancer le défi"],
+ "All games":["Todos los juegos", "Tous les jeux"],
+ "Game library":["Juegos", "Jeux"],
+ "Your stats":["Tus estadísticas", "Tes statistiques"],
+ "Games per day":["Partidas por día", "Parties par jour"],
+ "Personal bests":["Récords personales", "Records personnels"],
+ "Game":["Juego", "Jeu"],
+ "How scoring works":["Cómo se calcula la puntuación", "Calcul du score"],
+ "Each game has eight pairs or rounds. Accuracy is eight divided by total attempts, including mistakes and missed deadlines. Accuracy earns up to 900 points and speed adds up to 100. Medium multiplies the score by 1.25 and Advanced by 1.5. Time starts with your first action or study countdown.":["Cada partida tiene ocho parejas o rondas. El porcentaje de aciertos se calcula dividiendo ocho entre el total de intentos, incluidos los errores y los intentos fuera de tiempo. Los aciertos dan hasta 900 puntos y la rapidez suma hasta 100. El nivel intermedio multiplica la puntuación por 1,25 y el avanzado por 1,5. El cronómetro empieza con tu primera acción o con la cuenta atrás para memorizar.", "Chaque partie comporte huit paires ou manches. La précision correspond à huit divisé par le nombre total de tentatives, erreurs et délais dépassés compris. La précision rapporte jusqu’à 900 points et la vitesse jusqu’à 100. Le score est multiplié par 1,25 au niveau intermédiaire et par 1,5 au niveau avancé. Le chrono démarre à ta première action ou au début du décompte de mémorisation."],
+ "Unlocked":["Desbloqueado", "Débloqué"],
+ "Locked":["Bloqueado", "Verrouillé"],
+ "Progress is saved in this browser.":["Tu progreso se guarda en este navegador.", "Ta progression est enregistrée dans ce navigateur."],
+ "Storage unavailable. Progress lasts until you close or reload this page.":["No se puede guardar tu progreso. Se perderá al cerrar o recargar esta página.", "Stockage indisponible. Ta progression sera perdue si tu fermes ou actualises cette page."],
+ "1 star":["1 estrella", "1 étoile"],
+ "{n} stars":["{n} estrellas", "{n} étoiles"],
+ "{n} unlocked":["{n} desbloqueados", "{n} débloqués"],
+ "{n} accuracy":["{n} de aciertos", "{n} de précision"],
+ "1 game":["1 partida", "1 partie"],
+ "{n} games":["{n} partidas", "{n} parties"],
+ "{n} played overall":["{n} de juego en total", "{n} de jeu au total"],
+}
+const supported=['en','es','fr']
+const preferred=(navigator.languages||[navigator.language]).map(s=>s.toLowerCase().split('-')[0]).find(s=>supported.includes(s))
+let lang=preferred||'en'
+try{
+ const choice=localStorage.getItem('memopop.language')
+ if(supported.includes(choice))lang=choice
+}catch{}
+function tr(key,value){
+ const pair=translations[key]
+ const translated=pair?.[supported.indexOf(lang)-1]??key
+ return value===undefined?translated:translated.replace('{n}',()=>value)
+}
+const trKey=key=>tr(key)
+
 const $=id=>document.getElementById(id),board=$('board'),modal=$('modal'),names=['Memory Match','Pattern Recall'],tips=['Flip two cards at a time. Remember where they are and find all 8 pairs.','Tap any tile to start. Watch the tiles light up, then repeat the sequence in order.']
 let mode=0,deck,first,pairs,turns,start,locked,job,path,pos,enabled=true,ctx,finished
 function beep(f=510){
@@ -375,14 +632,14 @@ function beep(f=510){
  o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.065;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.19);o.start();o.stop(ctx.currentTime+.2)
 }
 function speaker(){
- $('sound').setAttribute('aria-label',enabled?'Mute sound':'Enable sound')
+ $('sound').setAttribute('aria-label',enabled?tr('Mute sound'):tr('Enable sound'))
  $('sound').innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 9h4l5-5v16l-5-5H3z '+(enabled?'M16 9q3 3 0 6m3-9q6 6 0 12':'M16 10l5 5m0-5-5 5')+'"/></svg>'
 }
 speaker();$('sound').onclick=()=>{enabled=!enabled;speaker();save()
  if(playing&&mode>=7&&!finished&&window.AudioContext){
  if(!enabled){
  ctx?.suspend()
- popup('Sound paused','These games need sound. Resume to keep playing.',[['Resume',()=>{$('sound').click()},'yellow'],['Back to games',()=>visit(1)]])
+ popup(tr('Sound paused'),tr('These games need sound. Resume to keep playing.'),[[tr('Resume'),()=>{$('sound').click()},'yellow'],[tr('Back to games'),()=>visit(1)]])
  }else if(!board.children.length)init()
  else ctx?.resume()
  }else beep()
@@ -398,7 +655,7 @@ function tick(){
 }
 setInterval(()=>{if(!finished)tick()},250)
 let level=0,clockJob
-const levels=['Beginner','Medium','Advanced'],seconds=[0,10,5]
+const levelKeys=['Beginner','Medium','Advanced'],levels=levelKeys.map(trKey),seconds=[0,10,5]
 const levelButtons=[...$('levels').children]
 levelButtons.forEach((b,i)=>b.onclick=()=>{
  if(i===level)return
@@ -421,7 +678,7 @@ function countdown(done){
  const now=performance.now()
  if(!modal.open&&!document.hidden)left-=now-last
  last=now
- $('left').textContent=Math.max(0,Math.ceil(left/1000))+'s'
+ $('left').textContent=Math.max(0,Math.ceil(left/1000))+(lang==='en'?'s':' s')
  $('bar').style.width=Math.max(0,100*left/total)+'%'
  if(left<=0){stopClock();done()}
  }
@@ -440,30 +697,30 @@ function pairClock(){
  turns++;stats()
  if(mode===0){
  card.className='tile back';card.textContent='?'
- card.setAttribute('aria-label','Tile '+([...board.children].indexOf(card)+1))
+ card.setAttribute('aria-label',tr('Tile')+' '+([...board.children].indexOf(card)+1))
  }else card.classList.remove('flash')
  beep(170)
  })
 }
 function rules(){
- if(!level)return mode===1?'Each round adds one tap.':mode>=7?'Turn up your device volume.':mode===0?'Each two flips count as one move.':'Take as much study time as you need.'
- const time=seconds[level]+' seconds'
- if(mode===0||mode===9)return 'Choose the second card within '+time+'. Running out of time costs one move.'
- if(mode===1)return 'Patterns start with '+(3+level)+' taps and play faster. Each round adds one tap.'
- if(mode>=7)return 'The first sequence plays after '+time+'. Later rounds start automatically. Listen closely, as you can only replay after an error.'
- return 'You have '+time+' to study before the board changes automatically. Answers are untimed.'
+ if(!level)return mode===1?tr('Each round adds one tap.'):mode>=7?tr('Turn up your device volume.'):mode===0?tr('Each two flips count as one move.'):tr('Take as much study time as you need.')
+ const time=seconds[level]
+ if(mode===0||mode===9)return tr("Choose the second card within {n} seconds. Running out of time costs one move.",time)
+ if(mode===1)return tr("Patterns start with {n} taps and play faster. Each round adds one tap.",3+level)
+ if(mode>=7)return tr("The first sequence plays after {n} seconds. Later rounds start automatically. Listen closely, as you can only replay after an error.",time)
+ return tr("You have {n} seconds to study before the board changes automatically. Answers are untimed.",time)
 }
 function init(m=mode){
  playing=true;game.hidden=false;dash.hidden=true;document.body.classList.add('inGame');$('prep').hidden=true;renderRoute(m)
  stopClock()
  document.body.classList.toggle('timed',level>0&&m!==1);clearTimeout(job);mode=m;start=first=null;pairs=turns=pos=0;locked=finished=false;path=[]
  $('title').innerHTML=names[m].replace(' ',' <br><span>')+'</span>';$('hint').textContent=tips[m]
- $('l1').textContent=m?'ROUNDS':'PAIRS';$('l2').textContent=m?'ERRORS':'MOVES'
+ $('l1').textContent=m?tr('ROUNDS'):tr('PAIRS');$('l2').textContent=m?tr('ERRORS'):tr('MOVES')
  stats();tick();board.replaceChildren();actions.replaceChildren();actions.className='';message('')
- if(m===9){$('l1').textContent='PAIRS';$('l2').textContent='MOVES'}
+ if(m===9){$('l1').textContent=tr('PAIRS');$('l2').textContent=tr('MOVES')}
  if(m>=7&&(!window.AudioContext||!enabled)){
- message(window.AudioContext?'Sound is muted':'Audio unavailable in this browser')
- if(window.AudioContext)action('Enable sound',()=>$('sound').click())
+ message(window.AudioContext?tr('Sound is muted'):tr('Audio unavailable in this browser'))
+ if(window.AudioContext)action(tr('Enable sound'),()=>$('sound').click())
  return
  }
  if(m>=2){
@@ -473,7 +730,7 @@ function init(m=mode){
  let step=3
  function ready(){
  if(!step){$('prep').hidden=true;locked=false;return round()}
- $('prep').hidden=false;$('prep').innerHTML='<span>'+names[m]+'</span><b>'+step--+'</b>Get ready'
+ $('prep').hidden=false;$('prep').innerHTML='<span>'+names[m]+'</span><b>'+step--+'</b>'+tr('Get ready')
  later(ready,1000)
  }
  return ready()
@@ -483,7 +740,7 @@ function init(m=mode){
  deck=Array.from('🍒🌻🐳🥑🍓🦋🍄🥝'.repeat(2))
  for(let i=15;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
  for(let i=0;i<(m?9:16);i++){
- let b=document.createElement('button');b.className=m?'tile':'tile back';b.textContent=m?i+1:'?';b.setAttribute('aria-label','Tile '+(i+1));b.onclick=()=>play(i,b);board.append(b)
+ let b=document.createElement('button');b.className=m?'tile':'tile back';b.textContent=m?i+1:'?';b.setAttribute('aria-label',tr('Tile')+' '+(i+1));b.onclick=()=>play(i,b);board.append(b)
  }
  board.style.gridTemplateColumns='repeat('+(m?3:4)+',1fr)'
 }
@@ -495,7 +752,7 @@ function play(i,b){
  if(!path.length){show();return}
  locked=true;b.classList.add('flash');beep(330+i*55)
  const ok=path[pos++]===i
- if(!ok){turns++;stats();$('hint').textContent='Try again. Watch the same pattern.'}
+ if(!ok){turns++;stats();$('hint').textContent=tr('Try again. Watch the same pattern.')}
  later(()=>{
  b.classList.remove('flash')
  if(!ok)return show(true)
@@ -511,18 +768,18 @@ function play(i,b){
  pairs++;a.classList.add('done');b.classList.add('done');beep(800)
  if(pairs===8)end()
  }else{
- locked=true;later(()=>{for(const t of [a,b]){t.className='tile back';t.textContent='?';t.setAttribute('aria-label','Tile '+([...board.children].indexOf(t)+1))}locked=false},[780,570,390][level])
+ locked=true;later(()=>{for(const t of [a,b]){t.className='tile back';t.textContent='?';t.setAttribute('aria-label',tr('Tile')+' '+([...board.children].indexOf(t)+1))}locked=false},[780,570,390][level])
  }
  stats()
 }
 function show(retry=false){
  locked=true;pos=0
  if(!retry)while(path.length<pairs+3+level)path.push(Math.floor(Math.random()*9))
- $('hint').textContent='Watch carefully… '+path.length+' taps to remember.'
+ $('hint').textContent=tr('Watch carefully… {n} taps to remember.',path.length)
  let k=0
  function next(){
  if(modal.open)return later(next,150)
- if(k===path.length){locked=false;$('hint').textContent='Your turn! Repeat all '+k+' taps in order.';return}
+ if(k===path.length){locked=false;$('hint').textContent=tr('Your turn! Repeat all {n} taps in order.',k);return}
  const i=path[k++],b=board.children[i];b.classList.add('flash');beep(330+i*55)
  later(()=>{b.classList.remove('flash');later(next,[180,150,110][level])},[450,350,260][level])
  }
@@ -530,8 +787,8 @@ function show(retry=false){
 }
 function popup(title,msg,actions){
  modal.className='';modal.innerHTML='<h2>'+title+'</h2>'+(msg.startsWith('<')?msg:'<p>'+msg+'</p>')
- for(const [label,action,style] of actions){
- const b=document.createElement('button');b.textContent=label;b.className=style||'';b.onclick=()=>{if(!label.startsWith('Share '))modal.close();action?.()};modal.append(b)
+ for(const [label,action,style,keepOpen] of actions){
+ const b=document.createElement('button');b.textContent=label;b.className=style||'';b.onclick=()=>{if(!keepOpen)modal.close();action?.()};modal.append(b)
  }
  modal.showModal()
 }
@@ -553,7 +810,7 @@ function mix(a){
  return a
 }
 $('games').onclick=()=>navigate(1)
-$('help').onclick=()=>popup('How to play',tips[mode]+' '+rules()+' Changing difficulty restarts the game.',[['Got it',null,'yellow']])
+$('help').onclick=()=>popup(tr('How to play'),tips[mode]+' '+rules()+' '+tr('Changing difficulty restarts the game.'),[[tr('Got it'),null,'yellow']])
 $('reset').onclick=()=>init()
 function grid(cols,labels,handler,style=''){
  board.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))'
@@ -575,11 +832,11 @@ function message(s){promptBox.textContent=s}
 function point(next){
  pairs++;stats()
  if(pairs===8)return end()
- locked=true;message('Nice work!');beep(790)
+ locked=true;message(tr('Nice work!'));beep(790)
  later(()=>{locked=false;next()},650)
 }
 function miss(b,retry){
- turns++;stats();locked=true;message('Try again');beep(170)
+ turns++;stats();locked=true;message(tr('Try again'));beep(170)
  b.classList.add('wrong')
  later(()=>{locked=false;b.classList.remove('wrong');retry()},800)
 }
@@ -589,12 +846,12 @@ function round(){
  const n=3+level+Math.floor(pairs/2)
  if(mode===2){
  if(!pairs&&!turns){pool=mix(items).slice(0,8);order=mix(range(8))}
- message('Study the picture codes')
+ message(tr('Study the picture codes'))
  grid(4,pool.map((x,i)=>x+'<strong>'+(i+1)+'</strong>'),null,'mini open')
- study('Quiz me',quiz)
+ study(tr('Quiz me'),quiz)
  function quiz(){
  actions.replaceChildren();answer=order[pairs]
- message('Which number goes with '+pool[answer]+'?')
+ message(tr('Which number goes with {n}?',pool[answer]))
  grid(4,range(8).map(i=>i+1),(i,b)=>{
  if(i===answer){b.classList.add('flash');point(quiz)}
  else miss(b,round)
@@ -602,10 +859,10 @@ function round(){
  }
  }else if(mode===3){
  pool=mix(items).slice(0,n+2);answer=random(pool.length)
- message('Remember these pictures')
+ message(tr('Remember these pictures'))
  grid(4,pool,null,'open')
- study('Hide one',()=>{
- actions.replaceChildren();message('Which picture is missing?')
+ study(tr('Hide one'),()=>{
+ actions.replaceChildren();message(tr('Which picture is missing?'))
  grid(4,mix(pool.filter((_,i)=>i!==answer)),null,'open')
  const choices=mix([pool[answer],...mix(pool.filter((_,i)=>i!==answer)).slice(0,3)])
  actions.className="choices";for(const x of choices){
@@ -615,12 +872,12 @@ function round(){
  }else if(mode===4||mode===6){
  const size=mode===4?16:9
  path=mix(range(size)).slice(0,n)
- message(mode===4?'Remember the stars':'Remember the numbers')
+ message(mode===4?tr('Remember the stars'):tr('Remember the numbers'))
  const labels=range(size).map(i=>path.includes(i)?mode===4?'⭐':path.indexOf(i)+1:'')
  grid(Math.sqrt(size),labels,null)
- study('Hide tiles',()=>{
+ study(tr('Hide tiles'),()=>{
  actions.replaceChildren()
- const cue=()=>message(mode===4?'Stars left • '+(n-pos):'Find '+(pos+1))
+ const cue=()=>message(mode===4?tr('Stars left')+' • '+(n-pos):tr('Find {n}',pos+1))
  cue()
  grid(Math.sqrt(size),range(size).map(()=>'?'),(i,b)=>{
  if(b.disabled)return
@@ -631,11 +888,11 @@ function round(){
  })
  })
  }else if(mode===5){
- path=range(n).map(()=>random(10));message('Read left to right')
+ path=range(n).map(()=>random(10));message(tr('Read left to right'))
  grid(n,path,null,n>6?'digits':'mini')
- study('Hide digits',()=>{
+ study(tr('Hide digits'),()=>{
  actions.replaceChildren();path.reverse()
- const cue=()=>message('Backwards • '+path.slice(0,pos).join(' ')+' _'.repeat(n-pos))
+ const cue=()=>message(tr('Backwards')+' • '+path.slice(0,pos).join(' ')+' _'.repeat(n-pos))
  cue()
  grid(3,[1,2,3,4,5,6,7,8,9,0],(i,b)=>{
  if((i+1)%10!==path[pos])return miss(b,round)
@@ -645,24 +902,24 @@ function round(){
  })
  }else if(mode===9){
  deck=mix([...range(8),...range(8)])
- message('Tap two cards to compare')
+ message(tr('Tap two cards to compare'))
  grid(4,range(16).map(()=>'♫'),soundPair)
  }else{
  path=range(n).map(()=>random(4))
  second=path.slice()
  if(random(2)){const i=random(n);second[i]=(second[i]+1+random(3))%4}
  if(mode===7){
- message('Tap a pad to try its sound')
+ message(tr('Tap a pad to try its sound'))
  pads(i=>note(i))
  }else{
- message('Ready for two tunes?')
- grid(2,['Same','Different'],null,'answer')
+ message(tr('Ready for two tunes?'))
+ grid(2,[tr('Same'),tr('Different')],null,'answer')
  }
- if(!level)action(mode===7?'Play pattern':'Play tunes',listen)
+ if(!level)action(mode===7?tr('Play pattern'):tr('Play tunes'),listen)
  else if(pairs)listen()
  else{
  ctx??=new AudioContext();ctx.resume()
- message(mode===7?'Try the pads before playback':'Tunes start in…')
+ message(mode===7?tr('Try the pads before playback'):tr('Tunes start in…'))
  countdown(listen)
  }
  }
@@ -681,7 +938,7 @@ function note(i){
  o.start();o.stop(t+.4)
 }
 function pads(fn){
- grid(2,['Low','Drop','Mid','High'],fn,'tone open')
+ grid(2,[tr('Low'),tr('Drop'),tr('Mid'),tr('High')],fn,'tone open')
  Array.from(board.children).forEach((b,i)=>b.classList.add('t'+i))
 }
 function soundPair(i,b){
@@ -708,13 +965,13 @@ function listen(){
  function step(){
  if(modal.open){k=part=0;return later(step,200)}
  if(k<path.length){
- message(mode===7?'Listen carefully…':'Tune '+(part+1)+' of 2')
+ message(mode===7?tr('Listen carefully…'):tr('Tune {n} of 2',part+1))
  note((part?second:path)[k++]);return later(step,[500,435,380][level])
  }
- if(mode===8&&!part){part++;k=0;message('Next tune…');return later(step,800)}
- locked=false;if(!level)action('Replay',listen,false)
+ if(mode===8&&!part){part++;k=0;message(tr('Next tune…'));return later(step,800)}
+ locked=false;if(!level)action(tr('Replay'),listen,false)
  if(mode===7){
- const cue=()=>message('Your turn • '+pos+' / '+path.length)
+ const cue=()=>message(tr('Your turn')+' • '+pos+' / '+path.length)
  cue()
  pads((i,b)=>{
  note(i)
@@ -722,8 +979,8 @@ function listen(){
  if(++pos===path.length)point(round);else cue()
  })
  }else{
- message('Did the tunes match?')
- grid(2,['Same','Different'],(i,b)=>{
+ message(tr('Did the tunes match?'))
+ grid(2,[tr('Same'),tr('Different')],(i,b)=>{
  if((i===0)===(path.join()===second.join()))point(round)
  else miss(b,round)
  },'answer')
@@ -766,7 +1023,7 @@ const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 2
 function toggleTheme(on){
  document.body.classList.toggle('night',on)
  $('theme').innerHTML=icon(on?'sun':'moon',22)
- $('theme').title=on?'Use light mode':'Use dark mode'
+ $('theme').title=on?tr('Use light mode'):tr('Use dark mode')
  $('theme').setAttribute('aria-label',$('theme').title)
 }
 toggleTheme(data.dark??matchMedia('(prefers-color-scheme: dark)').matches)
@@ -774,7 +1031,7 @@ $('theme').onclick=()=>{toggleTheme(!document.body.classList.contains('night'));
 function focusView(on){
  document.body.classList.toggle('focused',on)
  $('focusMode').innerHTML=icon(on?'shrink':'focus')
- $('focusMode').title=on?'Exit focus mode':'Focus mode'
+ $('focusMode').title=on?tr('Exit focus mode'):tr('Focus mode')
  $('focusMode').setAttribute('aria-label',$('focusMode').title)
  $('focusMode').setAttribute('aria-pressed',on)
 }
@@ -782,11 +1039,11 @@ $('focusMode').onclick=()=>focusView(!document.body.classList.contains('focused'
 $('brand').onclick=()=>navigate(0)
 $('brand').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigate(0)}}
 const tabs=['Home','Games','Stats','Awards']
-$('tabs').innerHTML=tabs.map(t=>'<button>'+icon(t)+t+'</button>').join('')
+$('tabs').innerHTML=tabs.map(t=>'<button>'+icon(t)+tr(t)+'</button>').join('')
 Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>navigate(i))
 function navigate(i){
  if(playing&&!finished&&(start||pairs||turns)){
- popup('Leave this game?','Your current game will end. Completed games stay saved.',[['Leave game',()=>visit(i),'yellow'],['Keep playing']])
+ popup(tr('Leave this game?'),tr('Your current game will end. Completed games stay saved.'),[[tr('Leave game'),()=>visit(i),'yellow'],[tr('Keep playing')]])
  }else visit(i)
 }
 function visit(i){
@@ -802,9 +1059,9 @@ function launch(i,date=''){
  scrollTo(0,0);init(i)
 }
 function renderRoute(m){
- $('route').innerHTML=(daily?'Workout '+(completed(daily).length+1)+' / 5 · ':'')+names[m]
+ $('route').innerHTML=(daily?tr('Workout')+' '+(completed(daily).length+1)+' / 5 · ':'')+names[m]
  $('route').className=daily?'hasWorkout':''
- $('games').lastChild.textContent=daily?'Leave workout':'Switch game'
+ $('games').lastChild.textContent=daily?tr('Leave workout'):tr('Switch game')
 }
 function day(offset=0){
  const d=new Date();d.setDate(d.getDate()+offset)
@@ -827,28 +1084,32 @@ function streak(best=false){
  return best?longest:days.at(-1)>=day(-1)?run:0
 }
 const total=(rows,k)=>rows.reduce((s,r)=>s+r[k],0)
-const accuracy=rows=>rows.length?Math.round(100*rows.length*8/(8*rows.length+total(rows,'errors')))+'%':'—'
-const duration=s=>s<60?s+'s':s<3600?Math.floor(s/60)+'m '+s%60+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'
-const group=[1,1,2,1,1,2,2,3,3,3],groups=['All','Visual','Numbers','Audio']
+const accuracy=rows=>rows.length?new Intl.NumberFormat(lang,{style:'percent'}).format(rows.length*8/(8*rows.length+total(rows,'errors'))):'—'
+function duration(s){
+ const [h,m,sec]=lang==='en'?['h','m','s']:[' h',' min',' s']
+ return s<60?s+sec:s<3600?Math.floor(s/60)+m+' '+s%60+sec:Math.floor(s/3600)+h+' '+Math.floor(s%3600/60)+m
+}
+const group=[1,1,2,1,1,2,2,3,3,3],groupKeys=['All','Visual','Numbers','Audio']
+const groups=groupKeys.map(trKey),gameKeys=names.slice(),tipKeys=tips.slice()
 function badges(){
  const log=historyLog,best=streak(true)
  return [
- ['🌱','First steps','Finish your first game',log.length>0],
- ['🎯','Perfect round','Complete a game without mistakes',log.some(r=>!r.errors)],
- ['🎧','Sound explorer','Play all three listening games',new Set(log.filter(r=>r.m>=7).map(r=>r.m)).size===3],
- ['🏅','Daily five','Complete a daily workout',log.some(r=>r.fifth)],
- ['🔥','On a roll','Play on three consecutive days',best>=3],
- ['🌟','All-rounder','Finish all ten games',new Set(log.map(r=>r.m)).size===10],
- ['🚀','Level up','Finish an Advanced game',log.some(r=>r.l===2)],
- ['🏆','Full week','Play on seven consecutive days',best>=7],
- ['💎','Dedicated','Complete 25 games',log.length>=25]
+ ['🌱',tr('First steps'),tr('Finish your first game'),log.length>0],
+ ['🎯',tr('Perfect round'),tr('Complete a game without mistakes'),log.some(r=>!r.errors)],
+ ['🎧',tr('Sound explorer'),tr('Play all three listening games'),new Set(log.filter(r=>r.m>=7).map(r=>r.m)).size===3],
+ ['🏅',tr('Daily five'),tr('Complete a daily workout'),log.some(r=>r.fifth)],
+ ['🔥',tr('On a roll'),tr('Play on three consecutive days'),best>=3],
+ ['🌟',tr('All-rounder'),tr('Finish all ten games'),new Set(log.map(r=>r.m)).size===10],
+ ['🚀',tr('Level up'),tr('Finish an Advanced game'),log.some(r=>r.l===2)],
+ ['🏆',tr('Full week'),tr('Play on seven consecutive days'),best>=7],
+ ['💎',tr('Dedicated'),tr('Complete 25 games'),log.length>=25]
  ]
 }
 function workout(date=day()){
  const done=completed(date),plan=lineup(date),full=done.length===5
- const list=plan.map((m,i)=>`<div class="step ${i===done.length?'next':''}"><b>${i<done.length?'✓':i+1}</b>${names[m]}<em>${done[i]?done[i].score+' pts':m>=7?'Audio':''}</em></div>`).join('')
- const summary=full?'<p>'+total(done,'score')+' points · '+accuracy(done)+' accuracy · '+duration(total(done,'sec'))+'</p>':'<p>Five games, including one listening game. Each finish saves your place.</p>'
- popup(full?'Workout complete!':'Daily workout',summary+list,full?[['Share workout',()=>shareResult('My Memopop workout • '+total(done,'score')+' points, '+accuracy(done)+' accuracy'),'yellow'],['Home',()=>visit(0)]]:[[done.length?'Resume workout':'Start first game',()=>launch(plan[done.length],date),'yellow'],['Back']])
+ const list=plan.map((m,i)=>`<div class="step ${i===done.length?'next':''}"><b>${i<done.length?'✓':i+1}</b>${names[m]}<em>${done[i]?done[i].score+' pts':m>=7?tr('Audio'):''}</em></div>`).join('')
+ const summary=full?'<p>'+total(done,'score')+' '+tr('points')+' · '+tr('{n} accuracy',accuracy(done))+' · '+duration(total(done,'sec'))+'</p>':'<p>'+tr('Five games, including one listening game. Each finish saves your place.')+'</p>'
+ popup(full?tr('Workout complete!'):tr('Daily workout'),summary+list,full?[[tr('Share workout'),()=>shareResult(tr('My Memopop workout')+' • '+total(done,'score')+' '+tr('points')+', '+tr('{n} accuracy',accuracy(done))),'yellow',true],[tr('Home'),()=>visit(0)]]:[[done.length?tr('Resume workout'):tr('Start first game'),()=>launch(plan[done.length],date),'yellow'],[tr('Back')]])
 }
 async function shareResult(text){
  const url='https://herico.github.io/memopop/'
@@ -856,7 +1117,7 @@ async function shareResult(text){
  let copied=false
  try{await navigator.clipboard.writeText(text+' '+url);copied=true}catch{}
  if(modal.open)modal.close()
- popup(copied?'Score copied':'Share score',text+' '+url,[['Done',()=>visit(0),'yellow']])
+ popup(copied?tr('Score copied'):tr('Share score'),text+' '+url,[[tr('Done'),()=>visit(0),'yellow']])
 }
 function end(){
  if(finished)return
@@ -871,16 +1132,16 @@ function end(){
  const unlocked=badges().filter((b,i)=>b[3]&&!old[i][3])
  const count=errors===0?3:errors<=3?2:1
  const next=valid?completed(daily).length:0
- const text=names[mode]+' • '+levels[level]+' • '+score+' points • '+accuracy([result])+' accuracy'
- const body=`<div class="stars" aria-label="${count} stars">${'★'.repeat(count)}<span>${'★'.repeat(3-count)}</span></div>
- <div class="points">${score} pts</div><strong>${score>previous?'Personal best!':'Best · '+previous+' pts'}</strong>
+ const text=names[mode]+' • '+levels[level]+' • '+score+' '+tr('points')+' • '+tr('{n} accuracy',accuracy([result]))
+ const body=`<div class="stars" aria-label="${count===1?tr('1 star'):tr('{n} stars',count)}">${'★'.repeat(count)}<span>${'★'.repeat(3-count)}</span></div>
+ <div class="points">${score} pts</div><strong>${score>previous?tr('Personal best!'):tr('Best')+' · '+previous+' pts'}</strong>
  <p>${names[mode]} · ${levels[level]}</p>
- <div class="metrics"><div>${accuracy([result])}<small>Accuracy</small></div><div>${errors}<small>Errors</small></div><div>${duration(sec)}<small>Time</small></div></div>
- ${unlocked.map(b=>'<div class="earned">'+b[0]+' '+b[1]+' unlocked</div>').join('')}${canSave?'':'<p>Saved for this session only.</p>'}`
- const buttons=valid?[[next===5?'View summary':'Next game · '+(next+1)+' / 5',()=>next===5?workout(daily):launch(lineup(daily)[next],daily),'yellow']]:[['Play again',()=>launch(mode),'yellow'],['Next game',()=>launch((mode+1)%10)]]
- buttons.push(['Share score',()=>shareResult(text)],['Home',()=>visit(0)])
+ <div class="metrics"><div>${accuracy([result])}<small>${tr('Accuracy')}</small></div><div>${errors}<small>${tr('Errors')}</small></div><div>${duration(sec)}<small>${tr('Time')}</small></div></div>
+ ${unlocked.map(b=>'<div class="earned">'+b[0]+' '+tr('Unlocked')+' · '+b[1]+'</div>').join('')}${canSave?'':'<p>'+tr('Saved for this session only.')+'</p>'}`
+ const buttons=valid?[[next===5?tr('View summary'):tr('Next game')+' · '+(next+1)+' / 5',()=>next===5?workout(daily):launch(lineup(daily)[next],daily),'yellow']]:[[tr('Play again'),()=>launch(mode),'yellow'],[tr('Next game'),()=>launch((mode+1)%10)]]
+ buttons.push([tr('Share score'),()=>shareResult(text),null,true],[tr('Home'),()=>visit(0)])
  if(modal.open)modal.close()
- popup(result.fifth?'Workout complete!':errors?'Well played!':'Perfect game!',body,buttons)
+ popup(result.fifth?tr('Workout complete!'):errors?tr('Well played!'):tr('Perfect game!'),body,buttons)
  modal.className='results'
 }
 // Illustrated game library
@@ -917,21 +1178,21 @@ function landscape(){
 }
 function weekly(){
  const days=range(7).map(i=>day(i-6)),log=historyLog.filter(r=>days.includes(r.date))
- return `<div class="paper week"><div class="line"><h2>Last 7 days</h2><strong class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</strong></div>
+ return `<div class="paper week"><div class="line"><h2>${tr('Last 7 days')}</h2><strong class="streak">🔥 ${streak()} ${tr(streak()===1?'day':'days')}</strong></div>
  <div class="weekdays">${days.map((d,i)=>{
  const active=log.some(r=>r.date===d)
- return `<div class="${i===6?'today':''}" aria-label="${d} ${active?'played':'no games'}"><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small><b class="${active?'active':''}">${active?icon('tick',16):Number(d.slice(-2))}</b></div>`
+ return `<div class="${i===6?'today':''}" aria-label="${d} ${active?tr('played'):tr('no games')}"><small>${new Date(d+'T12:00').toLocaleDateString(lang,{weekday:'short'})}</small><b class="${active?'active':''}">${active?icon('tick',16):Number(d.slice(-2))}</b></div>`
  }).join('')}</div>
- <div class="metrics"><div>${log.length}<small>Games</small></div><div>${accuracy(log)}<small>Accuracy</small></div><div>${duration(total(log,'sec'))}<small>Play time</small></div></div></div>`
+ <div class="metrics"><div>${log.length}<small>${tr('Games')}</small></div><div>${accuracy(log)}<small>${tr('Accuracy')}</small></div><div>${duration(total(log,'sec'))}<small>${tr('Play time')}</small></div></div></div>`
 }
 function banner(){
  const count=completed(day()).length
- return `<div class="heroBox">${landscape()}<div class="dailyText"><strong>${icon('date',16)} ${new Date().toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'})}</strong>
- <h1>Daily workout</h1><div>${count===5?'All 5 games complete':count?count+' of 5 games complete':'5 games · About 5 minutes'}</div>
- <button id="dailyBtn">${icon(count===5?'Awards':'play',17)}${count===5?'View results':count?'Resume workout':'Start workout'}</button></div></div>`
+ return `<div class="heroBox">${landscape()}<div class="dailyText"><strong>${icon('date',16)} ${new Date().toLocaleDateString(lang,{weekday:'long',month:'short',day:'numeric'})}</strong>
+ <h1>${tr('Daily workout')}</h1><div>${count===5?tr('All 5 games complete'):count?tr('{n} of 5 games complete',count):tr('5 games · About 5 minutes')}</div>
+ <button id="dailyBtn">${icon(count===5?'Awards':'play',17)}${count===5?tr('View results'):count?tr('Resume workout'):tr('Start workout')}</button></div></div>`
 }
 function library(){
- return `<div class="line libtop"><h2>${page?'All games':'Game library'}</h2><div id="filters">${groups.map((g,i)=>'<button aria-pressed="'+(filter===i)+'">'+g+'</button>').join('')}</div></div><div id="cards"></div>`
+ return `<div class="line libtop"><h2>${page?tr('All games'):tr('Game library')}</h2><div id="filters">${groups.map((g,i)=>'<button aria-pressed="'+(filter===i)+'">'+g+'</button>').join('')}</div></div><div id="cards"></div>`
 }
 function fillCards(){
  $('cards').innerHTML=names.map((n,i)=>filter&&filter!==group[i]?'':`<button class="gameCard" data-game="${i}"><span style="background:${artColors[i]}">${art(i)}</span><b>${n}</b><small>${groups[group[i]]}</small></button>`).join('')
@@ -939,17 +1200,17 @@ function fillCards(){
 }
 function report(){
  const log=historyLog,days=range(7).map(i=>day(i-6)),scores=days.map(d=>log.filter(r=>r.date===d).length)
- return `<h2>Your stats</h2><div class="feature">${weekly()}<div class="paper"><h2>Games per day</h2><div class="chart">${days.map((d,i)=>`<div>${scores[i]}<i style="height:${4+scores[i]*85/Math.max(1,...scores)}px"></i><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'})}</small></div>`).join('')}</div></div></div>
- <div class="paper records"><h2>Personal bests</h2><p>${log.length} games · ${accuracy(log)} accuracy · ${duration(total(log,'sec'))} played overall</p>
- <table><thead><tr><th>Game</th>${levels.map(l=>'<th>'+l+'</th>').join('')}</tr></thead><tbody>${names.map((n,m)=>'<tr><th>'+n+'</th>'+levels.map((_,l)=>'<td>'+(Math.max(0,...log.filter(r=>r.m===m&&r.l===l).map(r=>r.score))||'—')+'</td>').join('')+'</tr>').join('')}</tbody></table>
- <details><summary>How scoring works</summary>Each game has eight pairs or rounds. Accuracy is eight divided by total attempts, including mistakes and missed deadlines. Accuracy earns up to 900 points and speed adds up to 100. Medium multiplies the score by 1.25 and Advanced by 1.5. Time starts with your first action or study countdown.</details></div>`
+ return `<h2>${tr('Your stats')}</h2><div class="feature">${weekly()}<div class="paper"><h2>${tr('Games per day')}</h2><div class="chart">${days.map((d,i)=>`<div>${scores[i]}<i style="height:${4+scores[i]*85/Math.max(1,...scores)}px"></i><small>${new Date(d+'T12:00').toLocaleDateString(lang,{weekday:'short'})}</small></div>`).join('')}</div></div></div>
+ <div class="paper records"><h2>${tr('Personal bests')}</h2><p>${log.length===1?tr('1 game'):tr('{n} games',log.length)} · ${tr('{n} accuracy',accuracy(log))} · ${tr('{n} played overall',duration(total(log,'sec')))}</p>
+ <table><thead><tr><th>${tr('Game')}</th>${levels.map(l=>'<th>'+l+'</th>').join('')}</tr></thead><tbody>${names.map((n,m)=>'<tr><th>'+n+'</th>'+levels.map((_,l)=>'<td>'+(Math.max(0,...log.filter(r=>r.m===m&&r.l===l).map(r=>r.score))||'—')+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ <details><summary>${tr('How scoring works')}</summary>${tr('Each game has eight pairs or rounds. Accuracy is eight divided by total attempts, including mistakes and missed deadlines. Accuracy earns up to 900 points and speed adds up to 100. Medium multiplies the score by 1.25 and Advanced by 1.5. Time starts with your first action or study countdown.')}</details></div>`
 }
 function awards(){
  const list=badges()
- return `<div class="line"><h2>Awards</h2><strong>${list.filter(b=>b[3]).length} / ${list.length} unlocked</strong></div><div class="badges">${list.map(([emoji,title,desc,won])=>`<div class="paper ${won?'won':''}"><span>${emoji}</span><div><h2>${title}</h2><p>${desc}</p><small>${won?'Unlocked':'Locked'}</small></div></div>`).join('')}</div>`
+ return `<div class="line"><h2>${tr('Awards')}</h2><strong>${list.filter(b=>b[3]).length} / ${tr('{n} unlocked',list.length)}</strong></div><div class="badges">${list.map(([emoji,title,desc,won])=>`<div class="paper ${won?'won':''}"><span>${emoji}</span><div><h2>${title}</h2><p>${desc}</p><small>${won?tr('Unlocked'):tr('Locked')}</small></div></div>`).join('')}</div>`
 }
 function render(){
- dash.innerHTML=[()=>'<div class="feature">'+banner()+weekly()+'</div>'+library(),library,report,awards][page]()+'<footer>'+(canSave?'Progress is saved in this browser.':'Storage unavailable. Progress lasts until you close or reload this page.')+'</footer>'
+ dash.innerHTML=[()=>'<div class="feature">'+banner()+weekly()+'</div>'+library(),library,report,awards][page]()+'<footer>'+(canSave?tr('Progress is saved in this browser.'):tr('Storage unavailable. Progress lasts until you close or reload this page.'))+'</footer>'
  if(!page)$('dailyBtn').onclick=()=>workout()
  if(page<2){
  fillCards()
@@ -961,7 +1222,31 @@ let renderedOn=day()
 setInterval(()=>{if(!playing&&renderedOn!==day()){renderedOn=day();render()}},30000)
 function focusHint(){$('focusHint').textContent=mode===1?$('hint').textContent:''}
 new MutationObserver(focusHint).observe($('hint'),{childList:true})
-save();visit(0)
+function applyLanguage(){
+ document.documentElement.lang=lang
+ document.title='Memopop • '+tr('Memory games')
+ $('language').value=lang
+ $('langCode').textContent=lang.toUpperCase()
+ for(const [id,key] of Object.entries({language:'Language',brand:'Memopop home',tabs:'Main',reset:'Restart game',help:'How to play',levels:'Difficulty'})){
+  $(id).setAttribute('aria-label',tr(key))
+ }
+ $('locale').title=tr('Language')
+ document.querySelector('.stats div:last-of-type small').textContent=tr('TIME')
+ for(const [labels,keys] of [[names,gameKeys],[tips,tipKeys],[groups,groupKeys],[levels,levelKeys]]){
+  keys.forEach((key,i)=>labels[i]=tr(key))
+ }
+ levelButtons.forEach((btn,i)=>btn.textContent=levels[i])
+ Array.from($('tabs').children).forEach((btn,i)=>btn.lastChild.textContent=tr(tabs[i]))
+ toggleTheme(document.body.classList.contains('night'))
+ speaker();focusView(false)
+}
+$('language').onchange=e=>{
+ lang=e.target.value
+ try{localStorage.setItem('memopop.language',lang)}catch{}
+ applyLanguage();render()
+}
+applyLanguage();save();visit(0)
+
 
 </script></html>
 <!--Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
