@@ -574,7 +574,7 @@ const translations={
  "On a roll":["En racha", "En série"],
  "Play on three consecutive days":["Juega tres días seguidos", "Joue trois jours de suite"],
  "All-rounder":["Todoterreno", "Jeu complet"],
- "Finish all ten games":["Termina los diez juegos", "Termine les dix jeux"],
+ "Finish ten different games":["Termina diez juegos diferentes", "Termine dix jeux différents"],
  "Level up":["Sube de nivel", "Niveau supérieur"],
  "Finish an Advanced game":["Termina una partida en nivel avanzado", "Termine une partie en mode avancé"],
  "Full week":["Semana completa", "Semaine complète"],
@@ -663,7 +663,7 @@ function speaker(){
  $('sound').innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 9h4l5-5v16l-5-5H3z '+(enabled?'M16 9q3 3 0 6m3-9q6 6 0 12':'M16 10l5 5m0-5-5 5')+'"/></svg>'
 }
 speaker();$('sound').onclick=()=>{enabled=!enabled;speaker();save()
- if(playing&&mode>=7&&!finished&&window.AudioContext){
+ if(playing&&isAudio(mode)&&!finished&&window.AudioContext){
  if(!enabled){
  ctx?.suspend()
  popup(tr('Sound paused'),tr('These games need sound. Resume to keep playing.'),[[tr('Resume'),()=>{$('sound').click()},'yellow'],[tr('Back to games'),()=>visit(1)]])
@@ -671,7 +671,7 @@ speaker();$('sound').onclick=()=>{enabled=!enabled;speaker();save()
  else ctx?.resume()
  }else beep()
 }
-modal.oncancel=e=>{if(playing&&(!enabled&&mode>=7&&board.children.length&&!finished||finished))e.preventDefault()}
+modal.oncancel=e=>{if(playing&&(!enabled&&isAudio(mode)&&board.children.length&&!finished||finished))e.preventDefault()}
 function stats(){
  $('progress').firstChild.style.width=pairs*12.5+'%'
  $('count').textContent=pairs+' / 8';$('moves').textContent=turns
@@ -700,7 +700,7 @@ function countdown(done){
  const total=seconds[level]*1000
  let left=total,last=performance.now()
  $('clock').hidden=false
- if(mode>=2&&mode<=8&&board.getBoundingClientRect().bottom>innerHeight-8)document.querySelector('section').scrollIntoView({block:'nearest'})
+ if(mode>=2&&mode!==9&&board.getBoundingClientRect().bottom>innerHeight-8)document.querySelector('section').scrollIntoView({block:'nearest'})
  function update(){
  const now=performance.now()
  if(!modal.open&&!document.hidden)left-=now-last
@@ -730,11 +730,11 @@ function pairClock(){
  })
 }
 function rules(){
- if(!level)return mode===1?tr('Each round adds one tap.'):mode>=7?tr('Turn up your device volume.'):mode===0?tr('Each two flips count as one move.'):tr('Take as much study time as you need.')
+ if(!level)return mode===1?tr('Each round adds one tap.'):isAudio(mode)?tr('Turn up your device volume.'):mode===0?tr('Each two flips count as one move.'):tr('Take as much study time as you need.')
  const time=seconds[level]
  if(mode===0||mode===9)return tr("Choose the second card within {n} seconds. Running out of time costs one move.",time)
  if(mode===1)return tr("Patterns start with {n} taps and play faster. Each round adds one tap.",3+level)
- if(mode>=7)return tr("The first sequence plays after {n} seconds. Later rounds start automatically. Listen closely, as you can only replay after an error.",time)
+ if(isAudio(mode))return tr("The first sequence plays after {n} seconds. Later rounds start automatically. Listen closely, as you can only replay after an error.",time)
  return tr("You have {n} seconds to study before the board changes automatically. Answers are untimed.",time)
 }
 function init(m=mode){
@@ -745,15 +745,15 @@ function init(m=mode){
  $('l1').textContent=m?tr('ROUNDS'):tr('PAIRS');$('l2').textContent=m?tr('ERRORS'):tr('MOVES')
  stats();tick();board.replaceChildren();actions.replaceChildren();actions.className='';message('')
  if(m===9){$('l1').textContent=tr('PAIRS');$('l2').textContent=tr('MOVES')}
- if(m>=7&&(!window.AudioContext||!enabled)){
+ if(isAudio(m)&&(!window.AudioContext||!enabled)){
  message(window.AudioContext?tr('Sound is muted'):tr('Audio unavailable in this browser'))
  if(window.AudioContext)action(tr('Enable sound'),()=>$('sound').click())
  return
  }
  if(m>=2){
- if(level&&m<9){
+ if(level&&m!==9){
  locked=true
- if(m>=7){ctx??=new AudioContext();ctx.resume()}
+ if(isAudio(m)){ctx??=new AudioContext();ctx.resume()}
  let step=3
  function ready(){
  if(!step){$('prep').hidden=true;locked=false;return round()}
@@ -771,7 +771,7 @@ function init(m=mode){
  }
  board.style.gridTemplateColumns='repeat('+(m?3:4)+',1fr)'
 }
-function later(fn,t){job=setTimeout(()=>{if(modal.open||document.hidden||mode>=7&&!enabled)later(fn,150);else fn()},t)}
+function later(fn,t){job=setTimeout(()=>{if(modal.open||document.hidden||isAudio(mode)&&!enabled)later(fn,150);else fn()},t)}
 function play(i,b){
  if(locked||finished||b.classList.contains('open'))return
  start??=Date.now()
@@ -868,9 +868,73 @@ function miss(b,retry){
  later(()=>{locked=false;b.classList.remove('wrong');retry()},800)
 }
 let pool,answer,order,second,notes
+function isAudio(m){return m>=7&&m<=9}
+const visualGames=[
+ ['Spot Change','Busca cambios','Quel changement','Remember each picture. Tap the one that changes.','Memoriza las imágenes. Toca la que cambia.','Mémorise les images. Touche celle qui change.','Which picture changed?','¿Qué imagen cambió?','Quelle image a changé ?'],
+ ['Mirror Map','Mapa espejo','Reflet miroir','Remember the stars. Tap their mirror positions, swapping left and right in each row.','Recuerda las estrellas. Marca su reflejo invirtiendo izquierda y derecha en cada fila.','Mémorise les étoiles. Reproduis leur reflet en inversant chaque ligne de gauche à droite.','Mirror each row ↔','Refleja cada fila ↔','Inverse chaque ligne ↔'],
+ ['Picture Trail','Ruta visual','Fil en images','Read the pictures from left to right, row by row. Tap them in that order after the shuffle.','Lee las imágenes de izquierda a derecha, fila por fila. Tras la mezcla, tócalas en ese orden.','Lis les images de gauche à droite, ligne par ligne. Après le mélange, touche-les dans cet ordre.','Repeat the order','Repite el orden','Reproduis la suite'],
+ ['Tiny Mosaic','Mini mosaico','Mini mosaïque','Study the colored squares. Find the exact same mosaic among four choices.','Memoriza los cuadrados de colores. Encuentra el mosaico idéntico entre cuatro opciones.','Observe les cases colorées. Retrouve la même mosaïque parmi quatre choix.','Find the original','Busca el original','Retrouve le modèle'],
+ ['Arrow Turn','Giro de flecha','Flèche tournée','Memorize the directions. Tap the arrow that turns.','Memoriza las direcciones. Toca la flecha que gira.','Retiens les directions. Touche la flèche qui tourne.','Which arrow turned?','¿Qué flecha giró?','Quelle flèche a tourné ?']
+]
+for(const row of visualGames){
+ names.push(row[0]);tips.push(row[3])
+ for(const k of [0,3,6])translations[row[k]]=row.slice(k+1,k+3)
+}
+translations['Ready']=['Listo','Prêt']
+translations['Study the board']=['Memoriza el tablero','Mémorise le plateau']
+function mosaic(bits){
+ return '<svg viewBox="0 0 90 90" width="82%">'+bits.map((v,i)=>'<rect x="'+(i%3*30+2)+'" y="'+(Math.floor(i/3)*30+2)+'" width="26" height="26" rx="6" fill="'+(v?'#6440c9':'#ffd35c')+'"/>').join('')+'</svg>'
+}
+function visualRound(n){
+ const size=n<5?3:4, cells=range(size*size)
+ let cols=size,studyTiles,choices,style='open',ordered=false
+ if(mode===10||mode===14){
+  const arrow=()=>'<span style="transform:rotate('+random(4)*90+'deg)">⬆️</span>'
+  studyTiles=mode===10?mix(items).slice(0,cells.length):cells.map(arrow)
+  choices=studyTiles.slice()
+  answer=random(cells.length)
+  if(mode===10)choices[answer]=mix(items.filter(x=>!choices.includes(x)))[0]
+  else choices[answer]=studyTiles[answer].replace(/\d+deg/,v=>(parseInt(v)+(random(3)+1)*90)%360+'deg')
+  path=[answer]
+ }else if(mode===11){
+  const stars=mix(cells).slice(0,n-1)
+  path=stars.map(i=>i+size-1-2*(i%size))
+  studyTiles=cells.map(i=>stars.includes(i)?'⭐':'')
+  choices=cells.map(()=>'?');style=''
+ }else if(mode===12){
+  ordered=true;cols=n<=6?3:4
+  studyTiles=mix(items).slice(0,n)
+  choices=mix(studyTiles)
+  if(choices.every((x,i)=>x===studyTiles[i]))choices.push(choices.shift())
+  path=studyTiles.map(x=>choices.indexOf(x))
+ }else{
+  cols=2
+  const bits=mix(range(9).map(i=>i<4))
+  studyTiles=[mosaic(bits)]
+  const variants=mix(range(9)).slice(0,3).map(i=>mosaic(bits.map((v,j)=>j===i||n<5&&j===(i+4)%9?!v:v)))
+  choices=mix([...studyTiles,...variants]);path=[choices.indexOf(studyTiles[0])]
+ }
+ const cue=()=>message(tr(visualGames[mode-10][6])+(path.length>1?' · '+pos+'/'+path.length:''))
+ message(getComputedStyle($('hint')).display==='none'||document.body.classList.contains('focused')?tips[mode]:tr('Study the board'))
+ grid(cols,studyTiles,null,style)
+ if(mode===13)board.firstChild.style.cssText='grid-column:1/-1;width:55%;justify-self:center'
+ study(tr('Ready'),()=>{
+  actions.replaceChildren();cue()
+  grid(cols,choices,(i,b)=>{
+   if(b.disabled)return
+   if(ordered?i!==path[pos]:!path.includes(i))return miss(b,round)
+   b.disabled=true;b.classList.add('open','done')
+   if(mode===11)b.textContent='⭐'
+   beep(450+pos*55)
+   if(++pos===path.length)point(round);else cue()
+  },style)
+ })
+}
+
 function round(){
  actions.className="";actions.replaceChildren();locked=false;pos=0
  const n=3+level+Math.floor(pairs/2)
+ if(mode>=10)return visualRound(n)
  if(mode===2){
  if(!pairs&&!turns){pool=mix(items).slice(0,8);order=mix(range(8))}
  message(tr('Study the picture codes'))
@@ -1098,8 +1162,8 @@ const completed=date=>historyLog.filter(r=>r.workout===date)
 function lineup(date){
  let seed=Number(date.replaceAll('-',''))
  const pick=n=>{seed=seed*16807%2147483647;return seed%n}
- const visual=[0,1,3,4],nums=[2,5,6]
- return [visual.splice(pick(4),1)[0],nums.splice(pick(3),1)[0],7+pick(3),visual[pick(3)],nums[pick(2)]]
+ const visual=completed(date).some(r=>!r.planVersion)?[0,1,3,4]:[0,1,3,4,10,11,12,13,14],nums=[2,5,6]
+ return [visual.splice(pick(visual.length),1)[0],nums.splice(pick(3),1)[0],7+pick(3),visual[pick(visual.length)],nums[pick(2)]]
 }
 function streak(best=false){
  const days=[...new Set(historyLog.map(r=>r.date))].sort()
@@ -1116,17 +1180,17 @@ function duration(s){
  const [h,m,sec]=lang==='en'?['h','m','s']:[' h',' min',' s']
  return s<60?s+sec:s<3600?Math.floor(s/60)+m+' '+s%60+sec:Math.floor(s/3600)+h+' '+Math.floor(s%3600/60)+m
 }
-const group=[1,1,2,1,1,2,2,3,3,3],groupKeys=['All','Visual','Numbers','Audio']
+const group=[1,1,2,1,1,2,2,3,3,3,1,1,1,1,1],groupKeys=['All','Visual','Numbers','Audio']
 const groups=groupKeys.map(trKey),gameKeys=names.slice(),tipKeys=tips.slice()
 function badges(){
  const log=historyLog,best=streak(true)
  return [
  ['🌱',tr('First steps'),tr('Finish your first game'),log.length>0],
  ['🎯',tr('Perfect round'),tr('Complete a game without mistakes'),log.some(r=>!r.errors)],
- ['🎧',tr('Sound explorer'),tr('Play all three listening games'),new Set(log.filter(r=>r.m>=7).map(r=>r.m)).size===3],
+ ['🎧',tr('Sound explorer'),tr('Play all three listening games'),new Set(log.filter(r=>isAudio(r.m)).map(r=>r.m)).size===3],
  ['🏅',tr('Daily five'),tr('Complete a daily workout'),log.some(r=>r.fifth)],
  ['🔥',tr('On a roll'),tr('Play on three consecutive days'),best>=3],
- ['🌟',tr('All-rounder'),tr('Finish all ten games'),new Set(log.map(r=>r.m)).size===10],
+ ['🌟',tr('All-rounder'),tr('Finish ten different games'),new Set(log.map(r=>r.m)).size>=10],
  ['🚀',tr('Level up'),tr('Finish an Advanced game'),log.some(r=>r.l===2)],
  ['🏆',tr('Full week'),tr('Play on seven consecutive days'),best>=7],
  ['💎',tr('Dedicated'),tr('Complete 25 games'),log.length>=25]
@@ -1134,7 +1198,7 @@ function badges(){
 }
 function workout(date=day()){
  const done=completed(date),plan=lineup(date),full=done.length===5
- const list=plan.map((m,i)=>`<div class="step ${i===done.length?'next':''}"><b>${i<done.length?'✓':i+1}</b>${names[m]}<em>${done[i]?done[i].score+' pts':m>=7?tr('Audio'):''}</em></div>`).join('')
+ const list=plan.map((m,i)=>`<div class="step ${i===done.length?'next':''}"><b>${i<done.length?'✓':i+1}</b>${names[m]}<em>${done[i]?done[i].score+' pts':isAudio(m)?tr('Audio'):''}</em></div>`).join('')
  const summary=full?'<p>'+total(done,'score')+' '+tr('points')+' · '+tr('{n} accuracy',accuracy(done))+' · '+duration(total(done,'sec'))+'</p>':'<p>'+tr('Five games, including one listening game. Each finish saves your place.')+'</p>'
  popup(full?tr('Workout complete!'):tr('Daily workout'),summary+list,full?[[tr('Share workout'),()=>shareResult(tr('My Memopop workout')+' • '+total(done,'score')+' '+tr('points')+', '+tr('{n} accuracy',accuracy(done))),'yellow',true],[tr('Home'),()=>visit(0)]]:[[done.length?tr('Resume workout'):tr('Start first game'),()=>launch(plan[done.length],date),'yellow'],[tr('Back')]])
 }
@@ -1154,7 +1218,7 @@ function end(){
  const previous=Math.max(0,...historyLog.filter(r=>r.m===mode&&r.l===level).map(r=>r.score))
  const old=badges(),date=day()
  const valid=daily&&completed(daily).length<5&&lineup(daily)[completed(daily).length]===mode
- const result={m:mode,l:level,date,errors,score,sec,workout:valid?daily:'',fifth:!!valid&&completed(daily).length===4}
+ const result={planVersion:2,m:mode,l:level,date,errors,score,sec,workout:valid?daily:'',fifth:!!valid&&completed(daily).length===4}
  historyLog.push(result);save()
  const unlocked=badges().filter((b,i)=>b[3]&&!old[i][3])
  const count=errors===0?3:errors<=3?2:1
@@ -1165,14 +1229,14 @@ function end(){
  <p>${names[mode]} · ${levels[level]}</p>
  <div class="metrics"><div>${accuracy([result])}<small>${tr('Accuracy')}</small></div><div>${errors}<small>${tr('Errors')}</small></div><div>${duration(sec)}<small>${tr('Time')}</small></div></div>
  ${unlocked.map(b=>'<div class="earned">'+b[0]+' '+tr('Unlocked')+' · '+b[1]+'</div>').join('')}${canSave?'':'<p>'+tr('Saved for this session only.')+'</p>'}`
- const buttons=valid?[[next===5?tr('View summary'):tr('Next game')+' · '+(next+1)+' / 5',()=>next===5?workout(daily):launch(lineup(daily)[next],daily),'yellow']]:[[tr('Play again'),()=>launch(mode),'yellow'],[tr('Next game'),()=>launch((mode+1)%10)]]
+ const buttons=valid?[[next===5?tr('View summary'):tr('Next game')+' · '+(next+1)+' / 5',()=>next===5?workout(daily):launch(lineup(daily)[next],daily),'yellow']]:[[tr('Play again'),()=>launch(mode),'yellow'],[tr('Next game'),()=>launch((mode+1)%names.length)]]
  buttons.push([tr('Share score'),()=>shareResult(text),null,true],[tr('Home'),()=>visit(0)])
  if(modal.open)modal.close()
  popup(result.fifth?tr('Workout complete!'):errors?tr('Well played!'):tr('Perfect game!'),body,buttons)
  modal.className='results';offerInstall()
 }
 // Illustrated game library
-const artColors=['#ddd5ff','#bdece0','#ffdeac','#ffd4db','#c9ddff','#ebd5fa','#ffdeaf','#c5e7ff','#ffdbed','#caf0d7']
+const artColors=['#ddd5ff','#bdece0','#ffdeac','#ffd4db','#c9ddff','#ebd5fa','#ffdeaf','#c5e7ff','#ffdbed','#caf0d7','#ffe1ec','#d4e4ff','#ffe6b4','#d2f3e7','#eddcff']
 const starShape='<path fill="#ffcf49" d="M0-22 7-8 22-6 11 5 14 21 0 14-14 21-11 5-22-6-7-8Z"/>'
 const noteShape='<path fill="#805aec" d="M-9 12v-28l29-6v27a8 7 0 1 1-6-7v-11l-17 4v20a8 7 0 1 1-6-6Z"/>'
 function art(m){
@@ -1190,6 +1254,11 @@ function art(m){
  '<path d="M-30 6v-8a30 30 0 0 1 60 0v8h-8v-8a22 22 0 0 0-44 0v8Z" fill="#fff"/><rect x="-36" y="-6" width="19" height="32" rx="8" fill="#9571ef"/><rect x="17" y="-6" width="19" height="32" rx="8" fill="#9571ef"/><path d="M-9 12V3M0 19V-6M9 12V3" stroke-width="4"/>',
  '<g transform="rotate(9) scale(1.4)">'+noteShape+'</g>',
  tile(-17,0,-12,'#92dabc','<g transform="scale(.68)">'+noteShape+'</g>')+tile(17,0,12,'white','<g transform="scale(.68)">'+noteShape+'</g>')
+ ,tile(-19,0,-10,'white',heart)+tile(19,0,10,'#b9a2ff','<g transform="scale(.67)">'+starShape+'</g>'),
+ '<path d="M0-32V32" stroke-dasharray="4 5"/><g transform="translate(-23 0) scale(.8)">'+starShape+'</g><g transform="translate(23 0) scale(.8)">'+starShape+'</g>',
+ '<path fill="none" stroke-dasharray="4 4" d="M-32 14L0-17 32 14"/><circle cx="-32" cy="14" r="12" fill="#ff8597"/><circle cy="-17" r="12" fill="#bba0ff"/><circle cx="32" cy="14" r="12" fill="#63d9ae"/>',
+ mosaic([1,0,0,1,1,0,0,1,1]).replace('width="82%"','x="-32" y="-32" width="64" height="64" stroke="none"'),
+ '<path fill="#9276ee" d="M-30 20V-9H4V-26L32 0 4 26V9H-12V20Z"/>'
  ]
  return `<svg viewBox="-76 -47 152 94" aria-hidden="true" stroke="#372953" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="35" rx="35" ry="5" opacity=".12" stroke="none"/><path fill="white" stroke="none" d="M-53-27l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM50 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>${art[m]}</svg>`
 }

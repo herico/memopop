@@ -1,6 +1,6 @@
 # Memopop
 
-[Play Memopop](https://herico.github.io/memopop/) or download `index.html` and open it in a modern browser. All ten games run without a build step or external assets.
+[Play Memopop](https://herico.github.io/memopop/) or download `index.html` and open it in a modern browser. All fifteen games run without a build step or external assets.
 
 ## Languages
 

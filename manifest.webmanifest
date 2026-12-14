@@ -1,7 +1,7 @@
 {
   "name":"Memopop",
   "short_name":"Memopop",
-  "description":"Ten visual, number and listening games with a daily memory workout.",
+  "description":"Fifteen visual, number and listening games with a daily memory workout.",
   "id":"./",
   "start_url":"./",
   "scope":"./",

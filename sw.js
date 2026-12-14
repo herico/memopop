@@ -1,5 +1,5 @@
 const prefix = 'memopop-shell-'
-const version = prefix + '1'
+const version = prefix + '2'
 const root = self.registration.scope
 const assets = ['./','manifest.webmanifest','icon-192.png','icon-512.png','maskable.png','apple-touch-icon.png']
   .map(path => new URL(path, root).href)
