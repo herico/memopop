@@ -28,3 +28,9 @@ Results and preferences use local storage in the current browser. There is no ac
 Edit the inline CSS, SVG and JavaScript in `index.html`. For testing with persistent storage, serve the repository with `python3 -m http.server 4182` and open `http://localhost:4182/`. GitHub Pages serves the root of the `gh-pages` branch.
 
 The embedded Fredoka font is distributed under the SIL Open Font License in OFL.txt.
+
+## Install on mobile
+
+Open https://herico.github.io/memopop/ and tap **Install Memopop**. In Android Chrome, use the install prompt or the menu’s **Add to Home screen** option. In Safari on iPhone or iPad, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**.
+
+Launch once online to let the service worker cache the app. Offline access depends on the device retaining site data. Installed apps may have separate local progress from browser tabs. Installation requires HTTPS or localhost. Bump the cache version in sw.js when changing icons or the manifest.

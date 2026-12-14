@@ -1,0 +1,17 @@
+{
+  "name":"Memopop",
+  "short_name":"Memopop",
+  "description":"Ten visual, number and listening games with a daily memory workout.",
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f6f3ff",
+  "theme_color":"#6849ce",
+  "categories":["games","education"],
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
