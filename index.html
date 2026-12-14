@@ -406,6 +406,17 @@ html:not(:lang(en)) .stats div{min-width:24%}
 }
 #install{margin:18px auto 0;padding:11px 20px;font-size:16px;background:var(--surface);color:var(--purple);border:1px solid var(--rule);border-radius:26px}
 #install+.libtop{margin-top:16px}
+
+#offer{background:var(--soft);border-radius:18px;padding:12px;margin:12px 0;text-align:left}
+#offer img{float:left;border-radius:12px;margin:2px 10px 6px 0}
+#offer b{font:18px pop}
+#offer p{font:14px/1.35 system-ui;margin:4px 0}
+#offer div{clear:both;display:flex;gap:6px}
+#offer button{font:15px pop;min-height:42px;padding:6px 4px;margin:6px 0 0}
+#offer button:last-child{background:transparent;color:var(--purple);box-shadow:none;border:0}
+#guide svg{color:var(--purple);margin-bottom:14px}
+@keyframes slideOffer{from{transform:translateY(25px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){#offer{animation:slideOffer .38s ease-out}}
 </style>
 <svg class="sky" viewBox="0 0 1440 270" aria-hidden="true">
 <path fill="white" opacity=".42" d="M0 43Q110 18 153 126Q238 90 284 175Q365 132 447 226Q590 190 658 270H0ZM1440 0Q1330 10 1290 112Q1210 62 1140 176Q1050 122 978 234Q907 201 815 270H1440Z"/>
@@ -430,10 +441,13 @@ html:not(:lang(en)) .stats div{min-width:24%}
 </g></svg>
 <h1 id=title></h1><p id=hint aria-live=polite></p><button class=yellow id=games><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="13" y="2" width="7" height="7" rx="2"/><rect x="2" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Switch game</button></aside>
 <section><div id=route></div><div id=levels role=group aria-label="Difficulty"><button aria-pressed=true>Beginner</button><button aria-pressed=false>Medium</button><button aria-pressed=false>Advanced</button></div><div class=stats><div><small id=l1>PAIRS</small><span id=count></span></div><i></i><div><small id=l2>MOVES</small><span id=moves></span></div><i></i><div><small>TIME</small><span id=timer></span></div><button class=icon id=reset aria-label="Restart game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button></div><div id=progress aria-hidden=true><i></i></div><div id=focusHint aria-live=polite></div><div id=prep hidden aria-live=polite></div><div id=prompt aria-live=polite></div><div id=clock hidden><div><i id=bar></i></div><span id=left role=timer></span></div><div id=board></div><div id=actions></div></section></main>
-<dialog id=modal></dialog>
+<dialog id=guide aria-labelledby="guideTitle"></dialog><dialog id=modal></dialog>
 <script>
 // Translation pairs are ordered Spanish, French. English keys are the fallback.
 const translations={
+ "Install now":["Instalar ahora","Installer"],
+ "Maybe later":["Más tarde","Plus tard"],
+ "Play offline from your home screen.":["Juega sin conexión desde tu pantalla de inicio.","Joue hors ligne depuis ton écran d’accueil."],
  "Install Memopop":["Instalar Memopop","Installer Memopop"],
  "In Safari on iPhone or iPad, tap Share → Add to Home Screen → Add. Enable Open as Web App if shown.":["En Safari para iPhone o iPad, pulsa Compartir → Añadir a pantalla de inicio → Añadir. Activa Abrir como app web si aparece.","Dans Safari sur iPhone ou iPad, touche Partager → Sur l’écran d’accueil → Ajouter. Active Ouvrir comme app web si proposé."],
  "On Android, open Chrome and tap ⋮ → Add to Home screen → Install.":["En Android, abre Chrome y pulsa ⋮ → Añadir a pantalla de inicio → Instalar.","Sur Android, ouvre Chrome et touche ⋮ → Ajouter à l’écran d’accueil → Installer."],
@@ -1155,7 +1169,7 @@ function end(){
  buttons.push([tr('Share score'),()=>shareResult(text),null,true],[tr('Home'),()=>visit(0)])
  if(modal.open)modal.close()
  popup(result.fifth?tr('Workout complete!'):errors?tr('Well played!'):tr('Perfect game!'),body,buttons)
- modal.className='results'
+ modal.className='results';offerInstall()
 }
 // Illustrated game library
 const artColors=['#ddd5ff','#bdece0','#ffdeac','#ffd4db','#c9ddff','#ebd5fa','#ffdeaf','#c5e7ff','#ffdbed','#caf0d7']
@@ -1225,20 +1239,43 @@ function awards(){
 // Home screen installation. Safari uses its own Share menu.
 let installPrompt,installed=false
 const standalone=matchMedia('(display-mode: standalone)')
+const snoozeKey='memopop.installAfter'
+let offered=false
+function eligible(){
+ return !installed&&!standalone.matches&&!navigator.standalone&&isSecureContext&&location.protocol!=='file:'&&'serviceWorker' in navigator
+}
+function snooze(){
+ try{localStorage.setItem(snoozeKey,String(Date.now()+7*86400000))}catch{}
+ $('offer')?.remove()
+}
+function offerInstall(){
+ if(offered||!eligible()||!(matchMedia('(max-width: 760px), (pointer: coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)))return
+ try{if(Number(localStorage.getItem(snoozeKey))>Date.now())return}catch{}
+ offered=true
+ modal.querySelector('.metrics').insertAdjacentHTML('afterend',`<div id="offer" role="region" aria-label="${tr('Install Memopop')}">
+ <img src="./icon-192.png" width="44" height="44" alt=""><b>${tr('Install Memopop')}</b>
+ <p>${tr('Play offline from your home screen.')}</p>
+ <div><button class="yellow">${tr('Install now')}</button><button>${tr('Maybe later')}</button></div></div>`)
+ $('offer').querySelector('button').onclick=requestInstall
+ $('offer').querySelector('button:last-child').onclick=snooze
+}
 function showInstall(){
- const old=$('install')
- if(old)old.remove()
- if(page!==0||installed||standalone.matches||navigator.standalone||!isSecureContext||location.protocol==='file:'||!('serviceWorker' in navigator))return
+ $('install')?.remove()
+ if(!eligible()){$('offer')?.remove();$('guide').close();return}
+ if(page!==0)return
  const button=document.createElement('button')
  button.id='install'
  button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>'+tr('Install Memopop')
- button.onclick=async()=>{
+ button.onclick=requestInstall
+ dash.querySelector('.feature').after(button)
+}
+async function requestInstall(){
   if(installPrompt){
    const prompt=installPrompt
    installPrompt=null
    try{
     await prompt.prompt()
-    if((await prompt.userChoice).outcome==='accepted')button.remove()
+    if((await prompt.userChoice).outcome==='accepted'){installed=true;showInstall()}else snooze()
     return
    }catch{}
   }
@@ -1246,9 +1283,12 @@ function showInstall(){
   const steps=[tr('In Safari on iPhone or iPad, tap Share → Add to Home Screen → Add. Enable Open as Web App if shown.'),tr('On Android, open Chrome and tap ⋮ → Add to Home screen → Install.'),tr('On a computer, use the install option in the Chrome or Edge menu if available.')]
   if(/Android/.test(navigator.userAgent))steps.unshift(steps.splice(1,1)[0])
   if(!apple&&!/Android/.test(navigator.userAgent))steps.unshift(steps.pop())
-  popup(tr('Install Memopop'),steps.map(s=>'<p>'+s+'</p>').join(''),[[tr('Got it'),null,'yellow']])
- }
- dash.querySelector('.feature').after(button)
+  const guide=$('guide')
+  const share='<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg>'
+  guide.innerHTML=(apple?share:'')+'<h2 id="guideTitle">'+tr('Install Memopop')+'</h2>'+steps.slice(0,apple||/Android/.test(navigator.userAgent)?1:3).map(s=>'<p>'+s+'</p>').join('')+'<button class="yellow">'+tr('Got it')+'</button>'
+  guide.querySelector('button').onclick=()=>guide.close()
+  guide.onclose=snooze
+  guide.showModal()
 }
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault()
