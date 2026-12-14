@@ -20,6 +20,7 @@ self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET') return
   const url = new URL(request.url)
+  if (url.searchParams.has('release-check')) return
   url.search = ''
   if (url.href === root + 'index.html') url.href = root
   if (!assets.includes(url.href)) return
@@ -37,4 +38,8 @@ self.addEventListener('fetch', event => {
       throw error
     }
   })())
+})
+
+self.addEventListener('message', event => {
+  if (event.data === 'activate') event.waitUntil(self.skipWaiting())
 })

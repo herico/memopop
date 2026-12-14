@@ -1,4 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Memopop • Memory games</title>
+<meta name="version" content="2.1.0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -436,6 +437,13 @@ button svg,button img,#brand svg{pointer-events:none}
  button:disabled:hover{filter:none}
  .tile:enabled:active{transform:scale(.96)}
 }
+
+#updateNotice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:15px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);margin-bottom:18px}
+#updateNotice b{font:18px pop}
+#updateNotice button,#settingsBtn{padding:10px 15px;font:16px pop}
+#settingsBtn,#updateNotice button:last-child{background:var(--surface);color:var(--purple);border-color:var(--rule)}
+#settingsBtn{margin:14px auto}
+#updateStatus:empty{display:none}
 </style>
 <svg class="sky" viewBox="0 0 1440 270" aria-hidden="true">
 <path fill="white" opacity=".42" d="M0 43Q110 18 153 126Q238 90 284 175Q365 132 447 226Q590 190 658 270H0ZM1440 0Q1330 10 1290 112Q1210 62 1140 176Q1050 122 978 234Q907 201 815 270H1440Z"/>
@@ -464,6 +472,14 @@ button svg,button img,#brand svg{pointer-events:none}
 <script>
 // Translation pairs are ordered Spanish, French. English keys are the fallback.
 const translations={
+ "Settings":["Ajustes","Réglages"],
+ "Check for updates":["Buscar actualizaciones","Vérifier les mises à jour"],
+ "Checking…":["Buscando…","Vérification…"],
+ "Up to date":["La app está actualizada","L’application est à jour"],
+ "Check your connection and try again.":["Revisa tu conexión e inténtalo de nuevo.","Vérifie ta connexion et réessaie."],
+ "Update available":["Actualización disponible","Mise à jour disponible"],
+ "Update now":["Actualizar ahora","Mettre à jour"],
+ "Later":["Más tarde","Plus tard"],
  "Install now":["Instalar ahora","Installer"],
  "Maybe later":["Más tarde","Plus tard"],
  "Play offline from your home screen.":["Juega sin conexión desde tu pantalla de inicio.","Joue hors ligne depuis ton écran d’accueil."],
@@ -1418,8 +1434,79 @@ if(location.protocol!=='file:'&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Offline setup failed',error))
 }
 
+const release=document.querySelector('meta[name=version]').content
+let pending='',deferred='',checking=false
+function updateNotice(){
+ $('updateNotice')?.remove()
+ if(playing||!pending||pending===deferred)return
+ const box=document.createElement('div')
+ box.id='updateNotice'
+ box.setAttribute('role','status')
+ box.innerHTML='<b>'+tr('Update available')+' · v'+pending+'</b><button class="yellow">'+tr('Update now')+'</button><button>'+tr('Later')+'</button>'
+ box.querySelector('button').onclick=applyRelease
+ box.lastChild.onclick=()=>{deferred=pending;box.remove()}
+ dash.prepend(box)
+}
+async function applyRelease(){
+ if(playing)return
+ const reg=await navigator.serviceWorker?.getRegistration().catch(()=>null)
+ if(playing)return
+ reg?.waiting?.postMessage('activate')
+ location.reload()
+}
+function settings(){
+ const status=checking?'Checking…':pending?'Update available':''
+ popup(tr('Settings'),'<p>Memopop v'+release+'</p><p id="updateStatus" role="status">'+(status?tr(status):'')+'</p>',[
+ [pending?tr('Update now'):tr('Check for updates'),pending?applyRelease:()=>checkRelease(true),'yellow',true],
+ [tr('Done')]])
+ modal.querySelector('button').disabled=checking
+}
+async function checkRelease(manual=false){
+ if(checking||location.protocol==='file:')return
+ checking=true
+ if(manual)settings()
+ let status='Up to date'
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),9000)
+ try{
+  if(!navigator.onLine)throw Error()
+  const response=await fetch('./index.html?release-check='+Date.now(),{cache:'no-store',signal:controller.signal})
+  if(!response.ok)throw Error()
+  const latest=(await response.text()).match(/<meta name="version" content="(\d+\.\d+\.\d+)">/)?.[1]
+  if(!latest)throw Error()
+  const newer=latest.localeCompare(release,'en',{numeric:true})>0
+  if(newer){
+   pending=latest
+   if(manual)deferred=''
+   status='Update available'
+   navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})
+   updateNotice()
+  }
+ }catch{status='Check your connection and try again.'}
+ finally{
+  clearTimeout(timeout);checking=false
+  if(modal.open&&$('updateStatus')){
+   settings()
+   $('updateStatus').textContent=tr(status)+(pending?' · v'+pending:'')
+  }
+ }
+}
+function automaticCheck(){
+ if(!document.hidden&&!pending)checkRelease()
+}
+window.addEventListener('online',automaticCheck)
+document.addEventListener('visibilitychange',automaticCheck)
+setInterval(automaticCheck,15*60*1000)
 function render(){
  dash.innerHTML=[()=>'<div class="feature">'+banner()+weekly()+'</div>'+library(),library,report,awards][page]()+'<footer>'+(canSave?tr('Progress is saved in this browser.'):tr('Storage unavailable. Progress lasts until you close or reload this page.'))+'</footer>'
+ if(location.protocol!=='file:'){
+  const button=document.createElement('button')
+  button.id='settingsBtn'
+  button.textContent='⚙ '+tr('Settings')+' · v'+release
+  button.onclick=settings
+  dash.querySelector('footer').append(button)
+ }
+ updateNotice()
  showInstall()
  if(!page)$('dailyBtn').onclick=()=>workout()
  if(page<2){
@@ -1455,7 +1542,7 @@ $('language').onchange=e=>{
  try{localStorage.setItem('memopop.language',lang)}catch{}
  applyLanguage();render()
 }
-applyLanguage();save();visit(0)
+applyLanguage();save();visit(0);automaticCheck()
 
 
 </script></html>
