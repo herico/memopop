@@ -417,6 +417,25 @@ html:not(:lang(en)) .stats div{min-width:24%}
 #guide svg{color:var(--purple);margin-bottom:14px}
 @keyframes slideOffer{from{transform:translateY(25px);opacity:0}}
 @media(prefers-reduced-motion:no-preference){#offer{animation:slideOffer .38s ease-out}}
+
+/* The whole play surface stays non-selectable while controls change. */
+body, body *{
+ -webkit-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+ -webkit-tap-highlight-color:transparent;
+}
+body{touch-action:manipulation}
+body :is(.copyable,input,textarea,[contenteditable=true]){
+ -webkit-user-select:text;
+ user-select:text;
+ -webkit-touch-callout:default;
+}
+button svg,button img,#brand svg{pointer-events:none}
+@media (hover:none){
+ button:disabled:hover{filter:none}
+ .tile:enabled:active{transform:scale(.96)}
+}
 </style>
 <svg class="sky" viewBox="0 0 1440 270" aria-hidden="true">
 <path fill="white" opacity=".42" d="M0 43Q110 18 153 126Q238 90 284 175Q365 132 447 226Q590 190 658 270H0ZM1440 0Q1330 10 1290 112Q1210 62 1140 176Q1050 122 978 234Q907 201 815 270H1440Z"/>
@@ -772,19 +791,47 @@ function init(m=mode){
  board.style.gridTemplateColumns='repeat('+(m?3:4)+',1fr)'
 }
 function later(fn,t){job=setTimeout(()=>{if(modal.open||document.hidden||isAudio(mode)&&!enabled)later(fn,150);else fn()},t)}
+// Ignore touch releases that land on a different control after a redraw.
+let press
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary)return
+ press=e.pointerType==='touch'?{
+  target:e.target.closest('button,[role=button]'),
+  blocked:locked&&!!e.target.closest('#board,#actions')
+ }:null
+},true)
+document.addEventListener('pointercancel',e=>{if(e.isPrimary)press=null},true)
+document.addEventListener('click',e=>{
+ if(!e.isTrusted||!e.detail||!press)return
+ const down=press
+ press=null
+ const target=e.target.closest('button,[role=button]')
+ if(target&&(down.blocked||target!==down.target)){
+  e.preventDefault()
+  e.stopImmediatePropagation()
+ }
+},true)
+
 function play(i,b){
  if(locked||finished||b.classList.contains('open'))return
  start??=Date.now()
  if(mode){
  if(!path.length){show();return}
- locked=true;b.classList.add('flash');beep(330+i*55)
+ beep(330+i*55)
  const ok=path[pos++]===i
+ // Feedback for a correct tap must not block the next tap.
+ clearTimeout(b.flashTimer)
+ b.classList.add('flash')
+ if(ok&&pos<path.length){
+  b.flashTimer=setTimeout(()=>b.classList.remove('flash'),150)
+  return
+ }
+ locked=true
  if(!ok){turns++;stats();$('hint').textContent=tr('Try again. Watch the same pattern.')}
  later(()=>{
- b.classList.remove('flash')
- if(!ok)return show(true)
- if(pos===path.length){pairs++;stats();if(pairs===8)return end();show()}
- else locked=false
+  b.classList.remove('flash')
+  if(!ok)return show(true)
+  pairs++;stats();if(pairs===8)return end();show()
  },ok?190:850);return
  }
  b.classList.remove('back');b.textContent=deck[i];b.classList.add('open');b.removeAttribute('aria-label');beep()
@@ -1209,6 +1256,7 @@ async function shareResult(text){
  try{await navigator.clipboard.writeText(text+' '+url);copied=true}catch{}
  if(modal.open)modal.close()
  popup(copied?tr('Score copied'):tr('Share score'),text+' '+url,[[tr('Done'),()=>visit(0),'yellow']])
+ modal.querySelector('p').classList.add('copyable')
 }
 function end(){
  if(finished)return
